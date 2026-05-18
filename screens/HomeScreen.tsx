@@ -1,15 +1,19 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import EventButtons, { EventType } from '../components/EventButtons';
 import LogEventModal from '../components/LogEventModal';
 import NextPeriodCard from '../components/NextPeriodCard';
+import PregnancyCard from '../components/PregnancyCard';
+import RegisterPregnancyModal from '../components/RegisterPregnancyModal';
 import { buildMarkings } from '../components/calendarMarkings';
 import {
   Cycle,
   daysUntilNextPeriod,
   findCycleForOvulation,
+  lastBleedingStart,
   newId,
+  pregnancyWeekAndDay,
   sortedCycles,
   todayStr,
 } from '../storage/cycles';
@@ -20,13 +24,38 @@ import { refreshAllWidgets } from '../widget/refreshWidget';
 export default function HomeScreen() {
   const { state, setState, palette, t, locale } = useApp();
   const [modalType, setModalType] = useState<EventType | null>(null);
+  const [pregnancyModalOpen, setPregnancyModalOpen] = useState(false);
 
   const today = todayStr();
+  const pregnant = state.pregnancy !== null;
   const markings = useMemo(
-    () => buildMarkings(state.cycles, state.settings, palette, today),
-    [state.cycles, state.settings, palette, today],
+    () => buildMarkings(state.cycles, state.settings, palette, today, pregnant),
+    [state.cycles, state.settings, palette, today, pregnant],
   );
   const daysUntil = daysUntilNextPeriod(state.cycles, state.settings.averageWindow, today);
+  const pregnancyProgress = state.pregnancy
+    ? pregnancyWeekAndDay(state.pregnancy.startDate, today)
+    : null;
+
+  function notifyAlert(title: string, msg: string) {
+    if (Platform.OS === 'web') {
+      window.alert(`${title}\n\n${msg}`);
+    } else {
+      Alert.alert(title, msg);
+    }
+  }
+
+  async function confirm(title: string, msg: string, confirmLabel: string): Promise<boolean> {
+    if (Platform.OS === 'web') {
+      return window.confirm(`${title}\n\n${msg}`);
+    }
+    return await new Promise<boolean>((resolve) => {
+      Alert.alert(title, msg, [
+        { text: t('modal_cancel'), style: 'cancel', onPress: () => resolve(false) },
+        { text: confirmLabel, style: 'destructive', onPress: () => resolve(true) },
+      ]);
+    });
+  }
 
   async function handleConfirm(date: string) {
     let cycles: Cycle[] = state.cycles.slice();
@@ -54,10 +83,52 @@ export default function HomeScreen() {
     refreshAllWidgets().catch(() => {});
   }
 
+  function openPregnancyModal() {
+    if (lastBleedingStart(state.cycles) === null) {
+      notifyAlert(t('pregnancy_no_cycle_title'), t('pregnancy_no_cycle_body'));
+      return;
+    }
+    setPregnancyModalOpen(true);
+  }
+
+  async function confirmPregnancy(lmp: string) {
+    const nextState = {
+      ...state,
+      pregnancy: { startDate: lmp, registeredAt: today },
+    };
+    await setState(nextState);
+    setPregnancyModalOpen(false);
+    rescheduleUpcomingReminder(nextState).catch(() => {});
+    refreshAllWidgets().catch(() => {});
+  }
+
+  async function endPregnancy() {
+    const ok = await confirm(
+      t('pregnancy_end_confirm_title'),
+      t('pregnancy_end_confirm_body'),
+      t('pregnancy_end_btn'),
+    );
+    if (!ok) return;
+    const nextState = { ...state, pregnancy: null };
+    await setState(nextState);
+    rescheduleUpcomingReminder(nextState).catch(() => {});
+    refreshAllWidgets().catch(() => {});
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: palette.background }}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <NextPeriodCard days={daysUntil} palette={palette} t={t} />
+        {pregnant && pregnancyProgress ? (
+          <PregnancyCard
+            week={pregnancyProgress.week}
+            day={pregnancyProgress.day}
+            palette={palette}
+            t={t}
+            onEnd={endPregnancy}
+          />
+        ) : (
+          <NextPeriodCard days={daysUntil} palette={palette} t={t} />
+        )}
         <View style={[styles.calendarWrap, { borderColor: palette.border, backgroundColor: palette.surface }]}>
           <Calendar
             key={locale}
@@ -74,6 +145,19 @@ export default function HomeScreen() {
           />
         </View>
         <EventButtons palette={palette} t={t} onPress={setModalType} />
+        {!pregnant && (
+          <Pressable
+            onPress={openPregnancyModal}
+            style={({ pressed }) => [
+              styles.pregnancyBtn,
+              { borderColor: palette.ovulation, opacity: pressed ? 0.7 : 1 },
+            ]}
+          >
+            <Text style={[styles.pregnancyBtnText, { color: palette.ovulation }]}>
+              {t('pregnancy_register_btn')}
+            </Text>
+          </Pressable>
+        )}
         <View style={{ height: 24 }} />
       </ScrollView>
       <LogEventModal
@@ -83,6 +167,14 @@ export default function HomeScreen() {
         t={t}
         onCancel={() => setModalType(null)}
         onConfirm={handleConfirm}
+      />
+      <RegisterPregnancyModal
+        visible={pregnancyModalOpen}
+        initialDate={lastBleedingStart(state.cycles)}
+        palette={palette}
+        t={t}
+        onCancel={() => setPregnancyModalOpen(false)}
+        onConfirm={confirmPregnancy}
       />
     </View>
   );
@@ -97,5 +189,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     overflow: 'hidden',
+  },
+  pregnancyBtn: {
+    marginTop: 14,
+    borderWidth: 1.5,
+    borderRadius: 16,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  pregnancyBtnText: {
+    fontSize: 14,
+    fontWeight: '700',
   },
 });

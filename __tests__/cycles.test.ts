@@ -6,10 +6,12 @@ import {
   daysUntilNextPeriod,
   diffDays,
   findCycleForOvulation,
+  lastBleedingStart,
   meanBleedingLength,
   meanCycleLength,
   predictedNextStart,
   predictedOvulation,
+  pregnancyWeekAndDay,
   sortedCycles,
   stdDev,
 } from '../storage/cycles';
@@ -154,5 +156,28 @@ describe('stdDev', () => {
 
   test('matches population std dev', () => {
     expect(stdDev([2, 4, 4, 4, 5, 5, 7, 9])).toBeCloseTo(2, 5);
+  });
+});
+
+describe('lastBleedingStart', () => {
+  test('null when no cycles', () => {
+    expect(lastBleedingStart([])).toBeNull();
+  });
+  test('returns most recent bleedingStart', () => {
+    const cycles = [mk('2026-03-01'), mk('2026-02-01'), mk('2026-04-01')];
+    expect(lastBleedingStart(cycles)).toBe('2026-04-01');
+  });
+});
+
+describe('pregnancyWeekAndDay', () => {
+  test('day 0 of week 0 on the start date itself', () => {
+    expect(pregnancyWeekAndDay('2026-05-01', '2026-05-01')).toEqual({ week: 0, day: 0, totalDays: 0 });
+  });
+  test('week count is whole weeks since LMP', () => {
+    expect(pregnancyWeekAndDay('2026-01-01', '2026-01-15')).toEqual({ week: 2, day: 0, totalDays: 14 });
+    expect(pregnancyWeekAndDay('2026-01-01', '2026-01-18')).toEqual({ week: 2, day: 3, totalDays: 17 });
+  });
+  test('negative diff floors to 0', () => {
+    expect(pregnancyWeekAndDay('2026-06-01', '2026-05-01').totalDays).toBe(0);
   });
 });

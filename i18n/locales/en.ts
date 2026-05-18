@@ -108,6 +108,27 @@ const en = {
 
   privacy_footer:
     'All data is stored on this device only. No backend, no analytics, no tracking.',
+
+  pregnancy_register_btn: 'I’m pregnant',
+  pregnancy_end_btn: 'End pregnancy',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'week pregnant',
+  pregnancy_card_label_other: 'weeks pregnant',
+  pregnancy_card_of: 'of 40 weeks',
+  pregnancy_card_extra_one: '+ {d} day',
+  pregnancy_card_extra_other: '+ {d} days',
+  pregnancy_card_done: 'Past 40 weeks — talk to your provider',
+  pregnancy_modal_title: 'Register pregnancy',
+  pregnancy_modal_note:
+    'Pregnancy is officially counted from the start of your last menstrual period (LMP) and lasts about 40 weeks. Tap a different date to adjust the LMP.',
+  pregnancy_modal_lmp_label: 'Last menstrual period:',
+  pregnancy_modal_confirm: 'Register',
+  pregnancy_no_cycle_title: 'No period logged yet',
+  pregnancy_no_cycle_body:
+    'Log at least one period start (first day of bleeding) so we can use it as your LMP.',
+  pregnancy_end_confirm_title: 'End pregnancy?',
+  pregnancy_end_confirm_body:
+    'This switches back to the cycle view. Your logged cycles are preserved.',
 };
 
 export type Messages = typeof en;

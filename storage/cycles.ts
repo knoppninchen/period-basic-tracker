@@ -110,3 +110,18 @@ export function findCycleForOvulation(cycles: Cycle[], date: string): Cycle | nu
 export function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
+
+export const PREGNANCY_TOTAL_WEEKS = 40;
+
+export function pregnancyWeekAndDay(
+  startDate: string,
+  today: string,
+): { week: number; day: number; totalDays: number } {
+  const totalDays = Math.max(0, diffDays(today, startDate));
+  return { week: Math.floor(totalDays / 7), day: totalDays % 7, totalDays };
+}
+
+export function lastBleedingStart(cycles: Cycle[]): string | null {
+  const sorted = sortedCycles(cycles);
+  return sorted.length > 0 ? sorted[sorted.length - 1].bleedingStart : null;
+}

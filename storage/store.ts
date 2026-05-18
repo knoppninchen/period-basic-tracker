@@ -21,8 +21,14 @@ export type Settings = {
   };
 };
 
+export type Pregnancy = {
+  startDate: string;
+  registeredAt: string;
+};
+
 export type AppState = {
   cycles: Cycle[];
+  pregnancy: Pregnancy | null;
   settings: Settings;
 };
 
@@ -40,8 +46,18 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export const DEFAULT_STATE: AppState = {
   cycles: [],
+  pregnancy: null,
   settings: DEFAULT_SETTINGS,
 };
+
+function parsePregnancy(input: any): Pregnancy | null {
+  if (!input || typeof input !== 'object') return null;
+  if (typeof input.startDate !== 'string') return null;
+  return {
+    startDate: input.startDate,
+    registeredAt: typeof input.registeredAt === 'string' ? input.registeredAt : input.startDate,
+  };
+}
 
 function mergeSettings(s: Partial<Settings> | undefined): Settings {
   if (!s) return DEFAULT_SETTINGS;
@@ -63,6 +79,7 @@ export async function loadState(): Promise<AppState> {
     const parsed = JSON.parse(raw);
     return {
       cycles: Array.isArray(parsed.cycles) ? parsed.cycles : [],
+      pregnancy: parsePregnancy(parsed.pregnancy),
       settings: mergeSettings(parsed.settings),
     };
   } catch {
@@ -90,6 +107,7 @@ export function validateImported(input: unknown): AppState | null {
   }
   return {
     cycles: obj.cycles,
+    pregnancy: parsePregnancy(obj.pregnancy),
     settings: mergeSettings(obj.settings),
   };
 }

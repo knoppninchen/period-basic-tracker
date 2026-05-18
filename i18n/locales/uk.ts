@@ -111,6 +111,27 @@ const uk: Messages = {
 
   privacy_footer:
     'Усі дані зберігаються лише на цьому пристрої. Без сервера, без аналітики, без стеження.',
+
+  pregnancy_register_btn: 'Я вагітна',
+  pregnancy_end_btn: 'Завершити вагітність',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'тиждень вагітності',
+  pregnancy_card_label_other: 'тижнів вагітності',
+  pregnancy_card_of: 'з 40 тижнів',
+  pregnancy_card_extra_one: '+ {d} день',
+  pregnancy_card_extra_other: '+ {d} дн.',
+  pregnancy_card_done: 'Понад 40 тижнів — звернись до лікаря',
+  pregnancy_modal_title: 'Зареєструвати вагітність',
+  pregnancy_modal_note:
+    'Вагітність офіційно рахується від першого дня останньої менструації (LMP) і триває приблизно 40 тижнів. Торкнись іншої дати, щоб змінити LMP.',
+  pregnancy_modal_lmp_label: 'Остання менструація:',
+  pregnancy_modal_confirm: 'Зареєструвати',
+  pregnancy_no_cycle_title: 'Місячні ще не записані',
+  pregnancy_no_cycle_body:
+    'Спочатку запиши хоча б один початок місячних (перший день кровотечі), щоб використати як LMP.',
+  pregnancy_end_confirm_title: 'Завершити вагітність?',
+  pregnancy_end_confirm_body:
+    'Це поверне до перегляду циклів. Записані цикли збережуться.',
 };
 
 export default uk;

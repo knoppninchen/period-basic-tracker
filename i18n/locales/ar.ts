@@ -111,6 +111,27 @@ const ar: Messages = {
 
   privacy_footer:
     'تُحفظ جميع البيانات على هذا الجهاز فقط. لا خادم، لا تحليلات، لا تتبّع.',
+
+  pregnancy_register_btn: 'أنا حامل',
+  pregnancy_end_btn: 'إنهاء الحمل',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'أسبوع حمل',
+  pregnancy_card_label_other: 'أسابيع حمل',
+  pregnancy_card_of: 'من 40 أسبوعاً',
+  pregnancy_card_extra_one: '+ {d} يوم',
+  pregnancy_card_extra_other: '+ {d} أيام',
+  pregnancy_card_done: 'تجاوزتِ 40 أسبوعاً — راجعي مقدم الرعاية',
+  pregnancy_modal_title: 'تسجيل الحمل',
+  pregnancy_modal_note:
+    'يُحتسب الحمل رسمياً من بداية آخر دورة شهرية (LMP) ويستمر حوالي 40 أسبوعاً. اضغطي على تاريخ آخر لتعديل LMP.',
+  pregnancy_modal_lmp_label: 'آخر دورة شهرية:',
+  pregnancy_modal_confirm: 'تسجيل',
+  pregnancy_no_cycle_title: 'لم تُسجَّل دورة بعد',
+  pregnancy_no_cycle_body:
+    'سجّلي أولاً بداية دورة واحدة على الأقل (أول يوم نزيف) لاستخدامها كـ LMP.',
+  pregnancy_end_confirm_title: 'إنهاء الحمل؟',
+  pregnancy_end_confirm_body:
+    'سيعيدكِ ذلك إلى عرض الدورات. تُحفظ الدورات المسجلة كما هي.',
 };
 
 export default ar;

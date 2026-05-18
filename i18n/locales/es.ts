@@ -111,6 +111,27 @@ const es: Messages = {
 
   privacy_footer:
     'Todos los datos se guardan solo en este dispositivo. Sin backend, sin analítica, sin rastreo.',
+
+  pregnancy_register_btn: 'Estoy embarazada',
+  pregnancy_end_btn: 'Finalizar embarazo',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'semana de embarazo',
+  pregnancy_card_label_other: 'semanas de embarazo',
+  pregnancy_card_of: 'de 40 semanas',
+  pregnancy_card_extra_one: '+ {d} día',
+  pregnancy_card_extra_other: '+ {d} días',
+  pregnancy_card_done: 'Más de 40 semanas — consulta con tu profesional',
+  pregnancy_modal_title: 'Registrar embarazo',
+  pregnancy_modal_note:
+    'El embarazo se cuenta oficialmente desde el inicio de tu última menstruación (FUR) y dura aproximadamente 40 semanas. Toca otro día para ajustar la FUR.',
+  pregnancy_modal_lmp_label: 'Última menstruación:',
+  pregnancy_modal_confirm: 'Registrar',
+  pregnancy_no_cycle_title: 'Aún no hay periodo registrado',
+  pregnancy_no_cycle_body:
+    'Registra al menos un inicio de periodo (primer día de sangrado) para usarlo como FUR.',
+  pregnancy_end_confirm_title: '¿Finalizar embarazo?',
+  pregnancy_end_confirm_body:
+    'Esto vuelve a la vista de ciclos. Tus ciclos registrados se conservan.',
 };
 
 export default es;

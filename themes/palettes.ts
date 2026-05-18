@@ -11,6 +11,7 @@ export type Palette = {
   primaryDim: string;
   ovulation: string;
   ovulationLight: string;
+  fertile: string;
   today: string;
   danger: string;
   success: string;
@@ -28,8 +29,9 @@ export const lightPink: Palette = {
   primary: '#E91E63',
   primaryLight: '#F8BBD0',
   primaryDim: '#FCE4EC',
-  ovulation: '#2E7D32',
-  ovulationLight: '#A5D6A7',
+  ovulation: '#7E57C2',
+  ovulationLight: '#B39DDB',
+  fertile: '#E8DEF3',
   today: '#1F1B1D',
   danger: '#C62828',
   success: '#2E7D32',
@@ -47,8 +49,9 @@ export const darkBlue: Palette = {
   primary: '#2196F3',
   primaryLight: '#5DB9F7',
   primaryDim: '#0E2A44',
-  ovulation: '#66BB6A',
-  ovulationLight: '#2E7D32',
+  ovulation: '#9575CD',
+  ovulationLight: '#5E4B8A',
+  fertile: '#2F2540',
   today: '#F2F4F8',
   danger: '#EF5350',
   success: '#66BB6A',

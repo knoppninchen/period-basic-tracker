@@ -111,6 +111,27 @@ const ru: Messages = {
 
   privacy_footer:
     'Все данные хранятся только на этом устройстве. Нет сервера, нет аналитики, нет слежки.',
+
+  pregnancy_register_btn: 'Я беременна',
+  pregnancy_end_btn: 'Завершить беременность',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'неделя беременности',
+  pregnancy_card_label_other: 'недель беременности',
+  pregnancy_card_of: 'из 40 недель',
+  pregnancy_card_extra_one: '+ {d} день',
+  pregnancy_card_extra_other: '+ {d} дн.',
+  pregnancy_card_done: 'Более 40 недель — обратись к врачу',
+  pregnancy_modal_title: 'Зарегистрировать беременность',
+  pregnancy_modal_note:
+    'Беременность официально считается с первого дня последней менструации (LMP) и длится примерно 40 недель. Коснись другой даты, чтобы изменить LMP.',
+  pregnancy_modal_lmp_label: 'Последняя менструация:',
+  pregnancy_modal_confirm: 'Зарегистрировать',
+  pregnancy_no_cycle_title: 'Месячные ещё не записаны',
+  pregnancy_no_cycle_body:
+    'Сначала запиши хотя бы одно начало месячных (первый день кровотечения), чтобы использовать как LMP.',
+  pregnancy_end_confirm_title: 'Завершить беременность?',
+  pregnancy_end_confirm_body:
+    'Это вернёт тебя к виду циклов. Твои записанные циклы сохранятся.',
 };
 
 export default ru;

@@ -111,6 +111,27 @@ const de: Messages = {
 
   privacy_footer:
     'Alle Daten bleiben lokal auf diesem Gerät. Kein Backend, keine Analyse, kein Tracking.',
+
+  pregnancy_register_btn: 'Ich bin schwanger',
+  pregnancy_end_btn: 'Schwangerschaft beenden',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'Woche schwanger',
+  pregnancy_card_label_other: 'Wochen schwanger',
+  pregnancy_card_of: 'von 40 Wochen',
+  pregnancy_card_extra_one: '+ {d} Tag',
+  pregnancy_card_extra_other: '+ {d} Tage',
+  pregnancy_card_done: 'Über 40 Wochen — sprich mit deiner Hebamme / deinem Arzt',
+  pregnancy_modal_title: 'Schwangerschaft erfassen',
+  pregnancy_modal_note:
+    'Eine Schwangerschaft wird offiziell ab dem ersten Tag der letzten Periode (LMP) gezählt und dauert etwa 40 Wochen. Tippe ein anderes Datum an, um den LMP anzupassen.',
+  pregnancy_modal_lmp_label: 'Letzte Periode:',
+  pregnancy_modal_confirm: 'Erfassen',
+  pregnancy_no_cycle_title: 'Noch keine Periode erfasst',
+  pregnancy_no_cycle_body:
+    'Erfasse zuerst mindestens einen Periodenbeginn (erster Blutungstag), damit wir ihn als LMP nutzen können.',
+  pregnancy_end_confirm_title: 'Schwangerschaft beenden?',
+  pregnancy_end_confirm_body:
+    'Damit wechselst du zurück zur Zyklusansicht. Deine erfassten Zyklen bleiben erhalten.',
 };
 
 export default de;

@@ -54,11 +54,11 @@ function Nav() {
             tabBarStyle: {
               backgroundColor: palette.surface,
               borderTopColor: palette.border,
-              paddingTop: 8,
-              paddingBottom: 10 + insets.bottom,
-              height: 68 + insets.bottom,
+              height: 64 + insets.bottom,
+              paddingBottom: insets.bottom,
             },
             tabBarLabelStyle: { fontSize: 11 },
+            tabBarLabelPosition: 'below-icon',
             tabBarActiveTintColor: palette.primary,
             tabBarInactiveTintColor: palette.textMuted,
           }}

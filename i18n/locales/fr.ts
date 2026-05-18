@@ -111,6 +111,27 @@ const fr: Messages = {
 
   privacy_footer:
     'Toutes les données restent sur cet appareil. Pas de backend, pas d’analyse, pas de suivi.',
+
+  pregnancy_register_btn: 'Je suis enceinte',
+  pregnancy_end_btn: 'Terminer la grossesse',
+  pregnancy_card_big: '{n}',
+  pregnancy_card_label_one: 'semaine de grossesse',
+  pregnancy_card_label_other: 'semaines de grossesse',
+  pregnancy_card_of: 'sur 40 semaines',
+  pregnancy_card_extra_one: '+ {d} jour',
+  pregnancy_card_extra_other: '+ {d} jours',
+  pregnancy_card_done: 'Plus de 40 semaines — parles-en à ton praticien',
+  pregnancy_modal_title: 'Enregistrer une grossesse',
+  pregnancy_modal_note:
+    'La grossesse est officiellement comptée depuis le début de tes dernières règles (DDR) et dure environ 40 semaines. Touche une autre date pour ajuster la DDR.',
+  pregnancy_modal_lmp_label: 'Dernières règles :',
+  pregnancy_modal_confirm: 'Enregistrer',
+  pregnancy_no_cycle_title: 'Aucune règle enregistrée',
+  pregnancy_no_cycle_body:
+    'Enregistre d’abord un début de règles (premier jour de saignement) pour l’utiliser comme DDR.',
+  pregnancy_end_confirm_title: 'Terminer la grossesse ?',
+  pregnancy_end_confirm_body:
+    'Cela revient à la vue cycles. Tes cycles enregistrés sont conservés.',
 };
 
 export default fr;
