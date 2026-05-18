@@ -141,11 +141,11 @@ const fr: Messages = {
   pregnancy_history_delete_confirm_title: 'Supprimer cet enregistrement ?',
   pregnancy_history_delete_confirm_body: 'Cette entrée sera supprimée définitivement.',
 
-  delete_event_title: 'Supprimer une entrée',
-  delete_bleeding_start: 'Supprimer le début des règles',
-  delete_bleeding_end: 'Supprimer la fin des règles',
-  delete_ovulation: 'Supprimer l'ovulation',
-  delete_confirm: 'Supprimer',
+  delete_event_title: "Supprimer une entrée",
+  delete_bleeding_start: "Supprimer le début des règles",
+  delete_bleeding_end: "Supprimer la fin des règles",
+  delete_ovulation: "Supprimer l'ovulation",
+  delete_confirm: "Supprimer",
 
   welcome_title: 'Bienvenue dans Règles',
   welcome_body:
