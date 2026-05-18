@@ -140,13 +140,20 @@ export function getDayEvents(cycles: Cycle[], date: string): DayEventInfo {
   let cycleId: string | null = null;
 
   for (const c of cycles) {
+    // Exact start match
     if (c.bleedingStart === date) {
       hasBleedingStart = true;
       cycleId = c.id;
     }
-    if (c.bleedingEnd === date) {
+    // Exact end match or any day inside the bleeding range
+    if (c.bleedingEnd && c.bleedingStart <= date && date <= c.bleedingEnd) {
       hasBleedingEnd = true;
       cycleId = cycleId ?? c.id;
+      // Also expose the start so user can delete the whole cycle entry
+      if (!hasBleedingStart) {
+        hasBleedingStart = true;
+        cycleId = c.id;
+      }
     }
     if (c.ovulationDate === date) {
       hasOvulation = true;

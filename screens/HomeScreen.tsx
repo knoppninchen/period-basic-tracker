@@ -106,19 +106,6 @@ export default function HomeScreen() {
 
   async function handleDelete(kind: 'bleedingStart' | 'bleedingEnd' | 'ovulation') {
     if (!deleteInfo) return;
-    const ok = await confirm(
-      t('delete_event_title'),
-      kind === 'bleedingStart'
-        ? t('delete_bleeding_start')
-        : kind === 'bleedingEnd'
-          ? t('delete_bleeding_end')
-          : t('delete_ovulation'),
-      t('delete_confirm'),
-    );
-    if (!ok) {
-      setDeleteInfo(null);
-      return;
-    }
     const id = deleteInfo.info.cycleId!;
     let cycles: Cycle[];
     if (kind === 'bleedingStart') {

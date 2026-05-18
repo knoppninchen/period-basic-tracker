@@ -192,17 +192,24 @@ describe('getDayEvents', () => {
     mk('2026-01-29', '2026-02-03', '2026-02-10', 'b'),
   ];
 
-  test('detects bleeding start', () => {
+  test('detects bleeding start on exact start date', () => {
     const info = getDayEvents(cycles, '2026-01-01');
     expect(info.hasBleedingStart).toBe(true);
-    expect(info.hasBleedingEnd).toBe(false);
+    expect(info.hasBleedingEnd).toBe(true); // also in range
     expect(info.hasOvulation).toBe(false);
     expect(info.cycleId).toBe('a');
   });
 
-  test('detects bleeding end', () => {
+  test('detects bleeding end on exact end date', () => {
     const info = getDayEvents(cycles, '2026-01-05');
-    expect(info.hasBleedingStart).toBe(false);
+    expect(info.hasBleedingStart).toBe(true); // range detection sets it
+    expect(info.hasBleedingEnd).toBe(true);
+    expect(info.cycleId).toBe('a');
+  });
+
+  test('detects intermediate bleeding day (day 2+)', () => {
+    const info = getDayEvents(cycles, '2026-01-03');
+    expect(info.hasBleedingStart).toBe(true);
     expect(info.hasBleedingEnd).toBe(true);
     expect(info.cycleId).toBe('a');
   });
@@ -219,6 +226,12 @@ describe('getDayEvents', () => {
     expect(info.hasBleedingEnd).toBe(false);
     expect(info.hasOvulation).toBe(false);
     expect(info.cycleId).toBeNull();
+  });
+
+  test('day outside bleeding range but between cycles returns false', () => {
+    const info = getDayEvents(cycles, '2026-01-10');
+    expect(info.hasBleedingStart).toBe(false);
+    expect(info.hasBleedingEnd).toBe(false);
   });
 });
 
