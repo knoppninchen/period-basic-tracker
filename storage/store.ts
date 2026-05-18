@@ -1,0 +1,92 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Cycle } from './cycles';
+
+export type ThemeName = 'light-pink' | 'dark-blue';
+
+export type Settings = {
+  theme: ThemeName;
+  averageWindow: number;
+  defaultCycleLength: number;
+  defaultBleedingLength: number;
+  email: {
+    enabled: boolean;
+    frequency: 'weekly' | 'monthly';
+    recipient: string | null;
+  };
+  upcomingReminder: {
+    enabled: boolean;
+    leadDays: number;
+  };
+};
+
+export type AppState = {
+  cycles: Cycle[];
+  settings: Settings;
+};
+
+const KEY = 'app.state.v1';
+
+export const DEFAULT_SETTINGS: Settings = {
+  theme: 'light-pink',
+  averageWindow: 6,
+  defaultCycleLength: 28,
+  defaultBleedingLength: 5,
+  email: { enabled: false, frequency: 'monthly', recipient: null },
+  upcomingReminder: { enabled: false, leadDays: 2 },
+};
+
+export const DEFAULT_STATE: AppState = {
+  cycles: [],
+  settings: DEFAULT_SETTINGS,
+};
+
+function mergeSettings(s: Partial<Settings> | undefined): Settings {
+  if (!s) return DEFAULT_SETTINGS;
+  return {
+    ...DEFAULT_SETTINGS,
+    ...s,
+    email: { ...DEFAULT_SETTINGS.email, ...(s.email || {}) },
+    upcomingReminder: {
+      ...DEFAULT_SETTINGS.upcomingReminder,
+      ...(s.upcomingReminder || {}),
+    },
+  };
+}
+
+export async function loadState(): Promise<AppState> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY);
+    if (!raw) return DEFAULT_STATE;
+    const parsed = JSON.parse(raw);
+    return {
+      cycles: Array.isArray(parsed.cycles) ? parsed.cycles : [],
+      settings: mergeSettings(parsed.settings),
+    };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+export async function saveState(state: AppState): Promise<void> {
+  await AsyncStorage.setItem(KEY, JSON.stringify(state));
+}
+
+export function validateImported(input: unknown): AppState | null {
+  if (!input || typeof input !== 'object') return null;
+  const obj = input as any;
+  if (!Array.isArray(obj.cycles)) return null;
+  for (const c of obj.cycles) {
+    if (
+      typeof c?.id !== 'string' ||
+      typeof c?.bleedingStart !== 'string' ||
+      (c?.bleedingEnd !== null && typeof c?.bleedingEnd !== 'string') ||
+      (c?.ovulationDate !== null && typeof c?.ovulationDate !== 'string')
+    ) {
+      return null;
+    }
+  }
+  return {
+    cycles: obj.cycles,
+    settings: mergeSettings(obj.settings),
+  };
+}
