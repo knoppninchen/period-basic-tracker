@@ -2,7 +2,7 @@ import { NavigationContainer, DefaultTheme, DarkTheme, Theme } from '@react-navi
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Platform, Text, View } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from './themes/ThemeContext';
 import HomeScreen from './screens/HomeScreen';
 import InsightsScreen from './screens/InsightsScreen';
@@ -16,6 +16,7 @@ function TabIcon({ symbol, color }: { symbol: string; color: string }) {
 
 function Nav() {
   const { palette, ready, t, rtl } = useApp();
+  const insets = useSafeAreaInsets();
 
   if (!ready) {
     return (
@@ -39,7 +40,9 @@ function Nav() {
   };
 
   const containerStyle =
-    Platform.OS === 'web' ? ({ flex: 1, direction: rtl ? 'rtl' : 'ltr' } as any) : { flex: 1 };
+    Platform.OS === 'web'
+      ? ({ flex: 1, height: '100vh', direction: rtl ? 'rtl' : 'ltr' } as any)
+      : { flex: 1 };
 
   return (
     <View style={containerStyle}>
@@ -48,7 +51,14 @@ function Nav() {
           screenOptions={{
             headerStyle: { backgroundColor: palette.surface },
             headerTitleStyle: { color: palette.text, fontWeight: '700' },
-            tabBarStyle: { backgroundColor: palette.surface, borderTopColor: palette.border },
+            tabBarStyle: {
+              backgroundColor: palette.surface,
+              borderTopColor: palette.border,
+              paddingTop: 8,
+              paddingBottom: 10 + insets.bottom,
+              height: 68 + insets.bottom,
+            },
+            tabBarLabelStyle: { fontSize: 11 },
             tabBarActiveTintColor: palette.primary,
             tabBarInactiveTintColor: palette.textMuted,
           }}

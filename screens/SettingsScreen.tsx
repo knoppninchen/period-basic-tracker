@@ -245,20 +245,6 @@ export default function SettingsScreen() {
       <Text style={[styles.h1, { color: palette.text }]}>{t('settings_title')}</Text>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>{t('widget_section')}</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>{t('widget_section_help')}</Text>
-        <Pressable
-          onPress={addWidget}
-          style={({ pressed }) => [
-            styles.primaryBtn,
-            { backgroundColor: palette.primary, opacity: pressed ? 0.85 : 1 },
-          ]}
-        >
-          <Text style={[styles.btnText, { color: palette.buttonText }]}>{t('widget_btn')}</Text>
-        </Pressable>
-      </View>
-
-      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
         <Text style={[styles.h2, { color: palette.text }]}>{t('export_import_section')}</Text>
         <Pressable
           onPress={exportNow}
@@ -366,6 +352,20 @@ export default function SettingsScreen() {
           max={7}
           onChange={setLeadDays}
         />
+      </View>
+
+      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('widget_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('widget_section_help')}</Text>
+        <Pressable
+          onPress={addWidget}
+          style={({ pressed }) => [
+            styles.primaryBtn,
+            { backgroundColor: palette.primary, opacity: pressed ? 0.85 : 1 },
+          ]}
+        >
+          <Text style={[styles.btnText, { color: palette.buttonText }]}>{t('widget_btn')}</Text>
+        </Pressable>
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
