@@ -125,3 +125,45 @@ export function lastBleedingStart(cycles: Cycle[]): string | null {
   const sorted = sortedCycles(cycles);
   return sorted.length > 0 ? sorted[sorted.length - 1].bleedingStart : null;
 }
+
+export type DayEventInfo = {
+  hasBleedingStart: boolean;
+  hasBleedingEnd: boolean;
+  hasOvulation: boolean;
+  cycleId: string | null;
+};
+
+export function getDayEvents(cycles: Cycle[], date: string): DayEventInfo {
+  let hasBleedingStart = false;
+  let hasBleedingEnd = false;
+  let hasOvulation = false;
+  let cycleId: string | null = null;
+
+  for (const c of cycles) {
+    if (c.bleedingStart === date) {
+      hasBleedingStart = true;
+      cycleId = c.id;
+    }
+    if (c.bleedingEnd === date) {
+      hasBleedingEnd = true;
+      cycleId = cycleId ?? c.id;
+    }
+    if (c.ovulationDate === date) {
+      hasOvulation = true;
+      cycleId = cycleId ?? c.id;
+    }
+  }
+  return { hasBleedingStart, hasBleedingEnd, hasOvulation, cycleId };
+}
+
+export function deleteBleedingStart(cycles: Cycle[], id: string): Cycle[] {
+  return cycles.filter((c) => c.id !== id);
+}
+
+export function deleteBleedingEnd(cycles: Cycle[], id: string): Cycle[] {
+  return cycles.map((c) => (c.id === id ? { ...c, bleedingEnd: null } : c));
+}
+
+export function deleteOvulation(cycles: Cycle[], id: string): Cycle[] {
+  return cycles.map((c) => (c.id === id ? { ...c, ovulationDate: null } : c));
+}

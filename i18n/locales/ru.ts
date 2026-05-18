@@ -133,6 +133,26 @@ const ru: Messages = {
   pregnancy_end_confirm_body:
     'Это вернёт тебя к виду циклов. Твои записанные циклы сохранятся.',
 
+  pregnancy_history_section: 'Прошлые беременности',
+  pregnancy_history_empty: 'Нет записей о прошлых беременностях.',
+  pregnancy_history_started: 'LMP: {date}',
+  pregnancy_history_ended: 'Завершена: {date}',
+  pregnancy_history_delete_btn: 'Удалить',
+  pregnancy_history_delete_confirm_title: 'Удалить запись о беременности?',
+  pregnancy_history_delete_confirm_body: 'Эта запись будет удалена безвозвратно.',
+
+  delete_event_title: 'Удалить запись',
+  delete_bleeding_start: 'Удалить начало месячных',
+  delete_bleeding_end: 'Удалить конец месячных',
+  delete_ovulation: 'Удалить овуляцию',
+  delete_confirm: 'Удалить',
+
+  welcome_title: 'Добро пожаловать в Месячные',
+  welcome_body:
+    'Месячные — бесплатное приложение без рекламы, потому что базовое отслеживание цикла должно быть доступно каждому.\n\nЕсли приложение нравится, оцени его в магазине — это занимает 30 секунд и очень помогает.',
+  welcome_rate_btn: 'Оценить в магазине',
+  welcome_skip_btn: 'Продолжить',
+
   tab_info: 'Инфо',
   info_title: 'Информация',
   info_disclaimer:

@@ -1,16 +1,23 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Calendar } from 'react-native-calendars';
+import DeleteEventModal from '../components/DeleteEventModal';
 import EventButtons, { EventType } from '../components/EventButtons';
 import LogEventModal from '../components/LogEventModal';
 import NextPeriodCard from '../components/NextPeriodCard';
 import PregnancyCard from '../components/PregnancyCard';
 import RegisterPregnancyModal from '../components/RegisterPregnancyModal';
+import WelcomeModal from '../components/WelcomeModal';
 import { buildMarkings } from '../components/calendarMarkings';
 import {
   Cycle,
+  DayEventInfo,
+  deleteBleedingEnd,
+  deleteBleedingStart,
+  deleteOvulation,
   daysUntilNextPeriod,
   findCycleForOvulation,
+  getDayEvents,
   lastBleedingStart,
   newId,
   pregnancyWeekAndDay,
@@ -25,6 +32,7 @@ export default function HomeScreen() {
   const { state, setState, palette, t, locale } = useApp();
   const [modalType, setModalType] = useState<EventType | null>(null);
   const [pregnancyModalOpen, setPregnancyModalOpen] = useState(false);
+  const [deleteInfo, setDeleteInfo] = useState<{ date: string; info: DayEventInfo } | null>(null);
 
   const today = todayStr();
   const pregnant = state.pregnancy !== null;
@@ -36,6 +44,8 @@ export default function HomeScreen() {
   const pregnancyProgress = state.pregnancy
     ? pregnancyWeekAndDay(state.pregnancy.startDate, today)
     : null;
+
+  const showWelcome = !state.settings.welcomeShown;
 
   function notifyAlert(title: string, msg: string) {
     if (Platform.OS === 'web') {
@@ -55,6 +65,10 @@ export default function HomeScreen() {
         { text: confirmLabel, style: 'destructive', onPress: () => resolve(true) },
       ]);
     });
+  }
+
+  async function dismissWelcome() {
+    await setState({ ...state, settings: { ...state.settings, welcomeShown: true } });
   }
 
   async function handleConfirm(date: string) {
@@ -79,6 +93,44 @@ export default function HomeScreen() {
     const nextState = { ...state, cycles };
     await setState(nextState);
     setModalType(null);
+    rescheduleUpcomingReminder(nextState).catch(() => {});
+    refreshAllWidgets().catch(() => {});
+  }
+
+  function handleDayPress(day: { dateString: string }) {
+    const info = getDayEvents(state.cycles, day.dateString);
+    if (info.hasBleedingStart || info.hasBleedingEnd || info.hasOvulation) {
+      setDeleteInfo({ date: day.dateString, info });
+    }
+  }
+
+  async function handleDelete(kind: 'bleedingStart' | 'bleedingEnd' | 'ovulation') {
+    if (!deleteInfo) return;
+    const ok = await confirm(
+      t('delete_event_title'),
+      kind === 'bleedingStart'
+        ? t('delete_bleeding_start')
+        : kind === 'bleedingEnd'
+          ? t('delete_bleeding_end')
+          : t('delete_ovulation'),
+      t('delete_confirm'),
+    );
+    if (!ok) {
+      setDeleteInfo(null);
+      return;
+    }
+    const id = deleteInfo.info.cycleId!;
+    let cycles: Cycle[];
+    if (kind === 'bleedingStart') {
+      cycles = deleteBleedingStart(state.cycles, id);
+    } else if (kind === 'bleedingEnd') {
+      cycles = deleteBleedingEnd(state.cycles, id);
+    } else {
+      cycles = deleteOvulation(state.cycles, id);
+    }
+    const nextState = { ...state, cycles };
+    await setState(nextState);
+    setDeleteInfo(null);
     rescheduleUpcomingReminder(nextState).catch(() => {});
     refreshAllWidgets().catch(() => {});
   }
@@ -109,7 +161,16 @@ export default function HomeScreen() {
       t('pregnancy_end_btn'),
     );
     if (!ok) return;
-    const nextState = { ...state, pregnancy: null };
+    const ended = state.pregnancy
+      ? { ...state.pregnancy, endedAt: today }
+      : null;
+    const nextState = {
+      ...state,
+      pregnancy: null,
+      previousPregnancies: ended
+        ? [...(state.previousPregnancies ?? []), ended]
+        : state.previousPregnancies ?? [],
+    };
     await setState(nextState);
     rescheduleUpcomingReminder(nextState).catch(() => {});
     refreshAllWidgets().catch(() => {});
@@ -134,6 +195,7 @@ export default function HomeScreen() {
             key={locale}
             markingType="custom"
             markedDates={markings}
+            onDayPress={handleDayPress}
             theme={{
               calendarBackground: palette.surface,
               dayTextColor: palette.text,
@@ -144,7 +206,7 @@ export default function HomeScreen() {
             }}
           />
         </View>
-        <EventButtons palette={palette} t={t} onPress={setModalType} />
+        <EventButtons palette={palette} t={t} onPress={setModalType} pregnant={pregnant} />
         {!pregnant && (
           <Pressable
             onPress={openPregnancyModal}
@@ -175,6 +237,22 @@ export default function HomeScreen() {
         t={t}
         onCancel={() => setPregnancyModalOpen(false)}
         onConfirm={confirmPregnancy}
+      />
+      {deleteInfo && (
+        <DeleteEventModal
+          visible={true}
+          dayInfo={deleteInfo.info}
+          palette={palette}
+          t={t}
+          onDelete={handleDelete}
+          onCancel={() => setDeleteInfo(null)}
+        />
+      )}
+      <WelcomeModal
+        visible={showWelcome}
+        palette={palette}
+        t={t}
+        onDismiss={dismissWelcome}
       />
     </View>
   );

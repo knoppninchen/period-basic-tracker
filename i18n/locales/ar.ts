@@ -133,6 +133,26 @@ const ar: Messages = {
   pregnancy_end_confirm_body:
     'سيعيدكِ ذلك إلى عرض الدورات. تُحفظ الدورات المسجلة كما هي.',
 
+  pregnancy_history_section: 'حمل سابق',
+  pregnancy_history_empty: 'لا توجد حمل سابقة مسجلة.',
+  pregnancy_history_started: 'LMP: {date}',
+  pregnancy_history_ended: 'انتهى: {date}',
+  pregnancy_history_delete_btn: 'حذف',
+  pregnancy_history_delete_confirm_title: 'حذف سجل الحمل؟',
+  pregnancy_history_delete_confirm_body: 'سيُحذف هذا الإدخال نهائياً.',
+
+  delete_event_title: 'حذف إدخال',
+  delete_bleeding_start: 'حذف بداية الدورة',
+  delete_bleeding_end: 'حذف نهاية الدورة',
+  delete_ovulation: 'حذف الإباضة',
+  delete_confirm: 'حذف',
+
+  welcome_title: 'مرحباً بك في Period',
+  welcome_body:
+    'التطبيق مجاني وبدون إعلانات لأن تتبع الدورة الشهرية يجب أن يكون متاحاً للجميع كجزء من الرعاية الصحية الأساسية.\n\nإذا أعجبك التطبيق، تقييمك في متجر التطبيقات يساعد كثيراً — يستغرق 30 ثانية فقط.',
+  welcome_rate_btn: 'تقييم في المتجر',
+  welcome_skip_btn: 'متابعة',
+
   tab_info: 'معلومات',
   info_title: 'معلومات',
   info_disclaimer:

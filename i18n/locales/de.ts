@@ -133,6 +133,26 @@ const de: Messages = {
   pregnancy_end_confirm_body:
     'Damit wechselst du zurück zur Zyklusansicht. Deine erfassten Zyklen bleiben erhalten.',
 
+  pregnancy_history_section: 'Frühere Schwangerschaften',
+  pregnancy_history_empty: 'Keine früheren Schwangerschaften erfasst.',
+  pregnancy_history_started: 'LMP: {date}',
+  pregnancy_history_ended: 'Beendet: {date}',
+  pregnancy_history_delete_btn: 'Löschen',
+  pregnancy_history_delete_confirm_title: 'Schwangerschaftseintrag löschen?',
+  pregnancy_history_delete_confirm_body: 'Dieser Eintrag wird dauerhaft entfernt.',
+
+  delete_event_title: 'Eintrag löschen',
+  delete_bleeding_start: 'Periodenstart löschen',
+  delete_bleeding_end: 'Periodenende löschen',
+  delete_ovulation: 'Eisprung löschen',
+  delete_confirm: 'Löschen',
+
+  welcome_title: 'Willkommen bei Periode',
+  welcome_body:
+    'Periode ist kostenlos und enthält keine Werbung, weil grundlegende Zyklusverfolgung zur Grundgesundheitsversorgung gehören sollte.\n\nWenn die App nützlich ist, hilft eine Bewertung im App-Store sehr – sie dauert 30 Sekunden.',
+  welcome_rate_btn: 'Im App-Store bewerten',
+  welcome_skip_btn: 'Weiter',
+
   tab_info: 'Info',
   info_title: 'Information',
   info_disclaimer:

@@ -130,6 +130,26 @@ const en = {
   pregnancy_end_confirm_body:
     'This switches back to the cycle view. Your logged cycles are preserved.',
 
+  pregnancy_history_section: 'Previous pregnancies',
+  pregnancy_history_empty: 'No previous pregnancies recorded.',
+  pregnancy_history_started: 'LMP: {date}',
+  pregnancy_history_ended: 'Ended: {date}',
+  pregnancy_history_delete_btn: 'Delete',
+  pregnancy_history_delete_confirm_title: 'Delete pregnancy record?',
+  pregnancy_history_delete_confirm_body: 'This permanently removes this pregnancy entry.',
+
+  delete_event_title: 'Delete entry',
+  delete_bleeding_start: 'Delete period start',
+  delete_bleeding_end: 'Delete period end',
+  delete_ovulation: 'Delete ovulation',
+  delete_confirm: 'Delete',
+
+  welcome_title: 'Welcome to Period',
+  welcome_body:
+    'Period is free and has no ads because basic period tracking should be basic healthcare.\n\nIf you find it useful, a rating on the app store keeps it alive — it takes 30 seconds and means a lot.',
+  welcome_rate_btn: 'Rate on the app store',
+  welcome_skip_btn: 'Continue',
+
   tab_info: 'Info',
   info_title: 'Information',
   info_disclaimer:

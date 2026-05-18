@@ -10,6 +10,7 @@ export type Settings = {
   defaultCycleLength: number;
   defaultBleedingLength: number;
   locale: Locale | null;
+  welcomeShown: boolean;
   email: {
     enabled: boolean;
     frequency: 'weekly' | 'monthly';
@@ -24,11 +25,13 @@ export type Settings = {
 export type Pregnancy = {
   startDate: string;
   registeredAt: string;
+  endedAt?: string;
 };
 
 export type AppState = {
   cycles: Cycle[];
   pregnancy: Pregnancy | null;
+  previousPregnancies: Pregnancy[];
   settings: Settings;
 };
 
@@ -40,6 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultCycleLength: 28,
   defaultBleedingLength: 5,
   locale: null,
+  welcomeShown: false,
   email: { enabled: false, frequency: 'monthly', recipient: null },
   upcomingReminder: { enabled: false, leadDays: 2 },
 };
@@ -47,6 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export const DEFAULT_STATE: AppState = {
   cycles: [],
   pregnancy: null,
+  previousPregnancies: [],
   settings: DEFAULT_SETTINGS,
 };
 
@@ -56,6 +61,7 @@ function parsePregnancy(input: any): Pregnancy | null {
   return {
     startDate: input.startDate,
     registeredAt: typeof input.registeredAt === 'string' ? input.registeredAt : input.startDate,
+    endedAt: typeof input.endedAt === 'string' ? input.endedAt : undefined,
   };
 }
 
@@ -72,6 +78,11 @@ function mergeSettings(s: Partial<Settings> | undefined): Settings {
   };
 }
 
+function parsePreviousPregnancies(input: any): Pregnancy[] {
+  if (!Array.isArray(input)) return [];
+  return input.map(parsePregnancy).filter((p): p is Pregnancy => p !== null);
+}
+
 export async function loadState(): Promise<AppState> {
   try {
     const raw = await AsyncStorage.getItem(KEY);
@@ -80,6 +91,7 @@ export async function loadState(): Promise<AppState> {
     return {
       cycles: Array.isArray(parsed.cycles) ? parsed.cycles : [],
       pregnancy: parsePregnancy(parsed.pregnancy),
+      previousPregnancies: parsePreviousPregnancies(parsed.previousPregnancies),
       settings: mergeSettings(parsed.settings),
     };
   } catch {
@@ -108,6 +120,7 @@ export function validateImported(input: unknown): AppState | null {
   return {
     cycles: obj.cycles,
     pregnancy: parsePregnancy(obj.pregnancy),
+    previousPregnancies: parsePreviousPregnancies(obj.previousPregnancies),
     settings: mergeSettings(obj.settings),
   };
 }

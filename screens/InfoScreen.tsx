@@ -61,6 +61,9 @@ export default function InfoScreen() {
               </Pressable>
             );
           })}
+          <Text style={[styles.disclaimerInline, { color: palette.textMuted }]}>
+            {t('info_disclaimer')}
+          </Text>
         </ScrollView>
       </View>
 
@@ -69,9 +72,6 @@ export default function InfoScreen() {
         {active === 'colors' && <ColorsSection palette={palette} t={t} />}
         {active === 'prevention' && <PreventionSection palette={palette} t={t} />}
         {active === 'pregnancy' && <PregnancySection palette={palette} t={t} />}
-        <Text style={[styles.disclaimer, { color: palette.textMuted }]}>
-          {t('info_disclaimer')}
-        </Text>
         <View style={{ height: 24 }} />
       </ScrollView>
     </View>
@@ -279,10 +279,12 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
   },
-  disclaimer: {
-    fontSize: 12,
-    marginTop: 12,
-    textAlign: 'center',
+  disclaimerInline: {
+    fontSize: 11,
     fontStyle: 'italic',
+    alignSelf: 'center',
+    paddingHorizontal: 12,
+    flexShrink: 1,
+    maxWidth: 240,
   },
 });

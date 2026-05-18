@@ -133,6 +133,26 @@ const es: Messages = {
   pregnancy_end_confirm_body:
     'Esto vuelve a la vista de ciclos. Tus ciclos registrados se conservan.',
 
+  pregnancy_history_section: 'Embarazos anteriores',
+  pregnancy_history_empty: 'No hay embarazos anteriores registrados.',
+  pregnancy_history_started: 'FUR: {date}',
+  pregnancy_history_ended: 'Finalizado: {date}',
+  pregnancy_history_delete_btn: 'Eliminar',
+  pregnancy_history_delete_confirm_title: '¿Eliminar registro de embarazo?',
+  pregnancy_history_delete_confirm_body: 'Esta entrada se eliminará de forma permanente.',
+
+  delete_event_title: 'Eliminar entrada',
+  delete_bleeding_start: 'Eliminar inicio de regla',
+  delete_bleeding_end: 'Eliminar fin de regla',
+  delete_ovulation: 'Eliminar ovulación',
+  delete_confirm: 'Eliminar',
+
+  welcome_title: 'Bienvenida a Periodo',
+  welcome_body:
+    'Periodo es gratuito y sin anuncios porque el seguimiento básico del ciclo debería ser atención sanitaria básica.\n\nSi te resulta útil, una valoración en la tienda de apps lo mantiene vivo — solo lleva 30 segundos.',
+  welcome_rate_btn: 'Valorar en la tienda de apps',
+  welcome_skip_btn: 'Continuar',
+
   tab_info: 'Info',
   info_title: 'Información',
   info_disclaimer:

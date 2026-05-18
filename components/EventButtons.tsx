@@ -9,9 +9,10 @@ type Props = {
   palette: Palette;
   t: T;
   onPress: (type: EventType) => void;
+  pregnant?: boolean;
 };
 
-export default function EventButtons({ palette, t, onPress }: Props) {
+export default function EventButtons({ palette, t, onPress, pregnant }: Props) {
   return (
     <View style={styles.row}>
       <Pressable
@@ -32,15 +33,17 @@ export default function EventButtons({ palette, t, onPress }: Props) {
       >
         <Text style={[styles.label, { color: palette.text }]}>{t('btn_end_bleeding')}</Text>
       </Pressable>
-      <Pressable
-        onPress={() => onPress('ovulation')}
-        style={({ pressed }) => [
-          styles.btn,
-          { backgroundColor: palette.ovulation, opacity: pressed ? 0.85 : 1 },
-        ]}
-      >
-        <Text style={[styles.label, { color: palette.buttonText }]}>{t('btn_ovulation')}</Text>
-      </Pressable>
+      {!pregnant && (
+        <Pressable
+          onPress={() => onPress('ovulation')}
+          style={({ pressed }) => [
+            styles.btn,
+            { backgroundColor: palette.ovulation, opacity: pressed ? 0.85 : 1 },
+          ]}
+        >
+          <Text style={[styles.label, { color: palette.buttonText }]}>{t('btn_ovulation')}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

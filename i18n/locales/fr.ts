@@ -133,6 +133,26 @@ const fr: Messages = {
   pregnancy_end_confirm_body:
     'Cela revient à la vue cycles. Tes cycles enregistrés sont conservés.',
 
+  pregnancy_history_section: 'Grossesses précédentes',
+  pregnancy_history_empty: 'Aucune grossesse précédente enregistrée.',
+  pregnancy_history_started: 'DDR : {date}',
+  pregnancy_history_ended: 'Terminée : {date}',
+  pregnancy_history_delete_btn: 'Supprimer',
+  pregnancy_history_delete_confirm_title: 'Supprimer cet enregistrement ?',
+  pregnancy_history_delete_confirm_body: 'Cette entrée sera supprimée définitivement.',
+
+  delete_event_title: 'Supprimer une entrée',
+  delete_bleeding_start: 'Supprimer le début des règles',
+  delete_bleeding_end: 'Supprimer la fin des règles',
+  delete_ovulation: 'Supprimer l'ovulation',
+  delete_confirm: 'Supprimer',
+
+  welcome_title: 'Bienvenue dans Règles',
+  welcome_body:
+    'Règles est gratuit et sans pub parce que le suivi de cycle de base devrait faire partie des soins de santé de base.\n\nSi l'app te convient, une note sur l'app store l'aide à continuer — ça prend 30 secondes.',
+  welcome_rate_btn: 'Noter sur l'app store',
+  welcome_skip_btn: 'Continuer',
+
   tab_info: 'Info',
   info_title: 'Information',
   info_disclaimer:

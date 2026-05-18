@@ -133,6 +133,26 @@ const uk: Messages = {
   pregnancy_end_confirm_body:
     'Це поверне до перегляду циклів. Записані цикли збережуться.',
 
+  pregnancy_history_section: 'Попередні вагітності',
+  pregnancy_history_empty: 'Записів про попередні вагітності немає.',
+  pregnancy_history_started: 'LMP: {date}',
+  pregnancy_history_ended: 'Завершена: {date}',
+  pregnancy_history_delete_btn: 'Видалити',
+  pregnancy_history_delete_confirm_title: 'Видалити запис про вагітність?',
+  pregnancy_history_delete_confirm_body: 'Цей запис буде видалено назавжди.',
+
+  delete_event_title: 'Видалити запис',
+  delete_bleeding_start: 'Видалити початок місячних',
+  delete_bleeding_end: 'Видалити кінець місячних',
+  delete_ovulation: 'Видалити овуляцію',
+  delete_confirm: 'Видалити',
+
+  welcome_title: 'Ласкаво просимо до Місячні',
+  welcome_body:
+    'Місячні — безкоштовний застосунок без реклами, бо базове відстеження циклу має бути частиною базової медицини.\n\nЯкщо застосунок корисний, оціни його у магазині — це займає 30 секунд і дуже допомагає.',
+  welcome_rate_btn: 'Оцінити у магазині',
+  welcome_skip_btn: 'Продовжити',
+
   tab_info: 'Інфо',
   info_title: 'Інформація',
   info_disclaimer:

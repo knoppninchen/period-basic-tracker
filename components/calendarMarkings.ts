@@ -6,6 +6,7 @@ import {
   predictedNextStart,
   predictedOvulation,
   sortedCycles,
+  lastBleedingStart,
 } from '../storage/cycles';
 import { Settings } from '../storage/store';
 
@@ -102,14 +103,21 @@ export function buildMarkings(
       }
     }
 
-    const predOv = predictedOvulation(cycles, settings.averageWindow);
-    if (predOv) {
-      // Mark fertile window around predicted ovulation (only on days not already marked
-      // by user-logged ovulation or bleeding)
-      for (let i = FERTILE_WINDOW_BEFORE_OV; i >= 1; i--) {
-        setFertile(addDays(predOv, -i));
+    // Only show predicted ovulation if the last cycle has no user-logged ovulation
+    const lastStart = lastBleedingStart(cycles);
+    const lastCycle = lastStart
+      ? sortedCycles(cycles).find((c) => c.bleedingStart === lastStart)
+      : null;
+    const lastCycleHasOvulation = lastCycle?.ovulationDate != null;
+
+    if (!lastCycleHasOvulation) {
+      const predOv = predictedOvulation(cycles, settings.averageWindow);
+      if (predOv) {
+        for (let i = FERTILE_WINDOW_BEFORE_OV; i >= 1; i--) {
+          setFertile(addDays(predOv, -i));
+        }
+        setOvulationLight(predOv);
       }
-      setOvulationLight(predOv);
     }
   }
 

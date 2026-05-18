@@ -1,5 +1,4 @@
-// Generate solid pink 1024x1024 PNGs (icon, adaptive-icon, favicon, splash) without any image deps.
-// Android adaptive-icon masking rounds the corners for the launcher tile.
+// Generate pink icons with baked-in rounded corners.
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
@@ -33,29 +32,41 @@ function chunk(type, data) {
   return Buffer.concat([len, body, crc]);
 }
 
-function makeSolidPng(width, height, [r, g, b, a]) {
+// Returns true if pixel (x,y) is inside the rounded-rectangle mask.
+function insideRoundedRect(x, y, w, h, r) {
+  if (x < 0 || y < 0 || x >= w || y >= h) return false;
+  const cx = x < r ? r : x >= w - r ? w - r - 1 : x;
+  const cy = y < r ? r : y >= h - r ? h - r - 1 : y;
+  const dx = x - cx;
+  const dy = y - cy;
+  return dx * dx + dy * dy <= r * r;
+}
+
+function makePng(width, height, [r, g, b], cornerRadius) {
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8;   // bit depth
-  ihdr[9] = 6;   // color type RGBA
-  ihdr[10] = 0;  // compression
-  ihdr[11] = 0;  // filter
-  ihdr[12] = 0;  // interlace
+  ihdr[8] = 8;  // bit depth
+  ihdr[9] = 6;  // RGBA
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
 
   const rowLen = 1 + width * 4;
-  const raw = Buffer.alloc(rowLen * height);
+  const raw = Buffer.alloc(rowLen * height, 0);
   for (let y = 0; y < height; y++) {
     const off = y * rowLen;
-    raw[off] = 0; // filter type none
+    raw[off] = 0; // filter none
     for (let x = 0; x < width; x++) {
       const p = off + 1 + x * 4;
-      raw[p] = r;
-      raw[p + 1] = g;
-      raw[p + 2] = b;
-      raw[p + 3] = a;
+      if (cornerRadius > 0 && !insideRoundedRect(x, y, width, height, cornerRadius)) {
+        // transparent outside the rounded rect
+        raw[p] = 0; raw[p + 1] = 0; raw[p + 2] = 0; raw[p + 3] = 0;
+      } else {
+        raw[p] = r; raw[p + 1] = g; raw[p + 2] = b; raw[p + 3] = 255;
+      }
     }
   }
   const idat = deflateSync(raw, { level: 9 });
@@ -68,11 +79,14 @@ function makeSolidPng(width, height, [r, g, b, a]) {
   ]);
 }
 
-const PINK = [0xe9, 0x1e, 0x63, 0xff];
+const PINK = [0xe9, 0x1e, 0x63];
 const outDir = join(__dirname, '..', 'assets');
 
-writeFileSync(join(outDir, 'icon.png'), makeSolidPng(1024, 1024, PINK));
-writeFileSync(join(outDir, 'adaptive-icon.png'), makeSolidPng(1024, 1024, PINK));
-writeFileSync(join(outDir, 'splash-icon.png'), makeSolidPng(512, 512, PINK));
-writeFileSync(join(outDir, 'favicon.png'), makeSolidPng(64, 64, PINK));
+// icon.png: 1024×1024 with ~22% corner radius (≈225px) — baked rounded corners for stores
+writeFileSync(join(outDir, 'icon.png'), makePng(1024, 1024, PINK, 225));
+// adaptive-icon.png: flat square — Android system applies the mask shape
+writeFileSync(join(outDir, 'adaptive-icon.png'), makePng(1024, 1024, PINK, 0));
+// splash and favicon: small, no rounding needed
+writeFileSync(join(outDir, 'splash-icon.png'), makePng(512, 512, PINK, 0));
+writeFileSync(join(outDir, 'favicon.png'), makePng(64, 64, PINK, 0));
 console.log('Wrote pink icons to', outDir);
