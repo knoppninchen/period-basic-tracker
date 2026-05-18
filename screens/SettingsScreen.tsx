@@ -24,9 +24,10 @@ import {
 import { ensureNotificationPermission } from '../notifications/permissions';
 import { useApp } from '../themes/ThemeContext';
 import { refreshAllWidgets } from '../widget/refreshWidget';
+import { Locale, LOCALE_NAMES, SUPPORTED_LOCALES } from '../i18n';
 
-export default function DataScreen() {
-  const { state, setState, palette, setTheme } = useApp();
+export default function SettingsScreen() {
+  const { state, setState, palette, setTheme, setLocale, locale: activeLocale, t } = useApp();
   const { settings } = state;
   const [recipient, setRecipient] = useState(settings.email.recipient ?? '');
   const [busy, setBusy] = useState<string | null>(null);
@@ -51,8 +52,8 @@ export default function DataScreen() {
     }
     return await new Promise<boolean>((resolve) => {
       Alert.alert(title, msg, [
-        { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-        { text: 'Replace', style: 'destructive', onPress: () => resolve(true) },
+        { text: t('modal_cancel'), style: 'cancel', onPress: () => resolve(false) },
+        { text: t('modal_save'), style: 'destructive', onPress: () => resolve(true) },
       ]);
     });
   }
@@ -81,14 +82,14 @@ export default function DataScreen() {
         if (await Sharing.isAvailableAsync()) {
           await Sharing.shareAsync(path, {
             mimeType: 'application/json',
-            dialogTitle: 'Export period data',
+            dialogTitle: t('export_now_btn'),
           });
         } else {
-          notify('Saved', `Exported to ${path}`);
+          notify(t('saved_title'), t('saved_body', { path }));
         }
       }
     } catch (e: any) {
-      notify('Export failed', String(e?.message ?? e));
+      notify(t('export_failed_title'), String(e?.message ?? e));
     } finally {
       setBusy(null);
     }
@@ -113,18 +114,18 @@ export default function DataScreen() {
       }
       const parsed = validateImported(JSON.parse(text));
       if (!parsed) {
-        notify('Invalid file', 'That JSON does not look like a period-app export.');
+        notify(t('import_invalid_title'), t('import_invalid_body'));
         return;
       }
       const ok = await confirm(
-        'Replace all data?',
-        `Found ${parsed.cycles.length} cycles. This will replace what is currently stored.`,
+        t('import_confirm_title'),
+        t('import_confirm_body', { n: parsed.cycles.length }),
       );
       if (!ok) return;
       await setState(parsed);
-      notify('Imported', `Loaded ${parsed.cycles.length} cycles.`);
+      notify(t('import_success_title'), t('import_success_body', { n: parsed.cycles.length }));
     } catch (e: any) {
-      notify('Import failed', String(e?.message ?? e));
+      notify(t('import_failed_title'), String(e?.message ?? e));
     } finally {
       setBusy(null);
     }
@@ -135,10 +136,7 @@ export default function DataScreen() {
     try {
       const available = await MailComposer.isAvailableAsync();
       if (!available) {
-        notify(
-          'No mail app',
-          'Set up a mail app on this device first to use scheduled export.',
-        );
+        notify(t('email_no_mail_app_title'), t('email_no_mail_app_body'));
         return;
       }
       const json = buildJson();
@@ -160,7 +158,7 @@ export default function DataScreen() {
         attachments,
       });
     } catch (e: any) {
-      notify('Email failed', String(e?.message ?? e));
+      notify(t('email_failed_title'), String(e?.message ?? e));
     } finally {
       setBusy(null);
     }
@@ -170,7 +168,7 @@ export default function DataScreen() {
     if (value) {
       const ok = await ensureNotificationPermission();
       if (!ok && Platform.OS !== 'web') {
-        notify('Permission needed', 'Enable notifications for this app first.');
+        notify(t('permission_needed_title'), t('permission_needed_body'));
         return;
       }
     }
@@ -188,7 +186,7 @@ export default function DataScreen() {
     if (value) {
       const ok = await ensureNotificationPermission();
       if (!ok && Platform.OS !== 'web') {
-        notify('Permission needed', 'Enable notifications for this app first.');
+        notify(t('permission_needed_title'), t('permission_needed_body'));
         return;
       }
     }
@@ -224,13 +222,10 @@ export default function DataScreen() {
 
   function addWidget() {
     if (Platform.OS !== 'android') {
-      notify('Android only', 'Home-screen widgets are only available on Android.');
+      notify(t('widget_alert_android_only_title'), t('widget_alert_android_only_body'));
       return;
     }
-    notify(
-      'Add a widget',
-      'Long-press an empty spot on your home screen, tap "Widgets", scroll to "Period", and drag either size onto your home screen:\n\n• Period — medium tile with the day count\n• Period (1x1) — small countdown to your next period start',
-    );
+    notify(t('widget_alert_title'), t('widget_alert_body'));
   }
 
   const renderRow = (props: { label: string; right: React.ReactNode }) => (
@@ -240,19 +235,18 @@ export default function DataScreen() {
     </View>
   );
 
+  const isAutoLocale = settings.locale === null;
+
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
       contentContainerStyle={{ padding: 16 }}
     >
-      <Text style={[styles.h1, { color: palette.text }]}>Data</Text>
+      <Text style={[styles.h1, { color: palette.text }]}>{t('settings_title')}</Text>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Home-screen widget</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>
-          Two sizes are available: a medium tile and a 1x1 countdown to your next period.
-          Android only.
-        </Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('widget_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('widget_section_help')}</Text>
         <Pressable
           onPress={addWidget}
           style={({ pressed }) => [
@@ -260,12 +254,12 @@ export default function DataScreen() {
             { backgroundColor: palette.primary, opacity: pressed ? 0.85 : 1 },
           ]}
         >
-          <Text style={[styles.btnText, { color: palette.buttonText }]}>How to add a widget</Text>
+          <Text style={[styles.btnText, { color: palette.buttonText }]}>{t('widget_btn')}</Text>
         </Pressable>
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Export / Import</Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('export_import_section')}</Text>
         <Pressable
           onPress={exportNow}
           disabled={busy === 'export'}
@@ -274,7 +268,7 @@ export default function DataScreen() {
             { backgroundColor: palette.primary, opacity: pressed || busy === 'export' ? 0.85 : 1 },
           ]}
         >
-          <Text style={[styles.btnText, { color: palette.buttonText }]}>Export now (JSON)</Text>
+          <Text style={[styles.btnText, { color: palette.buttonText }]}>{t('export_now_btn')}</Text>
         </Pressable>
         <Pressable
           onPress={importNow}
@@ -284,18 +278,15 @@ export default function DataScreen() {
             { backgroundColor: palette.surfaceAlt, opacity: pressed || busy === 'import' ? 0.85 : 1 },
           ]}
         >
-          <Text style={[styles.btnText, { color: palette.text }]}>Import from JSON</Text>
+          <Text style={[styles.btnText, { color: palette.text }]}>{t('import_btn')}</Text>
         </Pressable>
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Scheduled email export</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>
-          On the chosen schedule, a notification reminds you. Tapping it opens a draft in your mail
-          app with the export attached. You tap send — your data never leaves the device until then.
-        </Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('email_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('email_help')}</Text>
         {renderRow({
-          label: 'Enabled',
+          label: t('email_enabled'),
           right: (
             <Switch
               value={settings.email.enabled}
@@ -305,7 +296,7 @@ export default function DataScreen() {
           ),
         })}
         <View style={styles.rowBetween}>
-          <Text style={[styles.rowLabel, { color: palette.text }]}>Frequency</Text>
+          <Text style={[styles.rowLabel, { color: palette.text }]}>{t('email_frequency')}</Text>
           <View style={styles.segment}>
             {(['weekly', 'monthly'] as const).map((f) => {
               const active = settings.email.frequency === f;
@@ -315,28 +306,21 @@ export default function DataScreen() {
                   onPress={() => setFrequency(f)}
                   style={[
                     styles.segmentBtn,
-                    {
-                      backgroundColor: active ? palette.primary : palette.surfaceAlt,
-                    },
+                    { backgroundColor: active ? palette.primary : palette.surfaceAlt },
                   ]}
                 >
-                  <Text
-                    style={{
-                      color: active ? palette.buttonText : palette.text,
-                      fontWeight: '600',
-                    }}
-                  >
-                    {f}
+                  <Text style={{ color: active ? palette.buttonText : palette.text, fontWeight: '600' }}>
+                    {f === 'weekly' ? t('email_frequency_weekly') : t('email_frequency_monthly')}
                   </Text>
                 </Pressable>
               );
             })}
           </View>
         </View>
-        <Text style={[styles.rowLabel, { color: palette.text, marginTop: 8 }]}>Recipient</Text>
+        <Text style={[styles.rowLabel, { color: palette.text, marginTop: 8 }]}>{t('email_recipient')}</Text>
         <TextInput
           value={recipient}
-          onChangeText={(t) => setRecipient(t)}
+          onChangeText={(t2) => setRecipient(t2)}
           onEndEditing={() =>
             patchSettings({ email: { ...settings.email, recipient: recipient || null } })
           }
@@ -357,17 +341,15 @@ export default function DataScreen() {
             { backgroundColor: palette.surfaceAlt, opacity: pressed || busy === 'email' ? 0.85 : 1 },
           ]}
         >
-          <Text style={[styles.btnText, { color: palette.text }]}>Email export now</Text>
+          <Text style={[styles.btnText, { color: palette.text }]}>{t('email_send_now_btn')}</Text>
         </Pressable>
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Upcoming-period reminder</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>
-          A one-shot local notification before your predicted next period. You can disable it any time.
-        </Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('upcoming_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('upcoming_help')}</Text>
         {renderRow({
-          label: 'Notify me before my period',
+          label: t('upcoming_toggle'),
           right: (
             <Switch
               value={settings.upcomingReminder.enabled}
@@ -378,7 +360,7 @@ export default function DataScreen() {
         })}
         <NumberStepper
           palette={palette}
-          label="Lead time (days before)"
+          label={t('upcoming_leadtime')}
           value={settings.upcomingReminder.leadDays}
           min={1}
           max={7}
@@ -387,25 +369,71 @@ export default function DataScreen() {
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Theme</Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('theme_section')}</Text>
         <View style={styles.segment}>
           {(
             [
-              { name: 'light-pink' as const, label: 'White & pink' },
-              { name: 'dark-blue' as const, label: 'Black & blue' },
+              { name: 'light-pink' as const, label: t('theme_pink') },
+              { name: 'dark-blue' as const, label: t('theme_blue') },
             ]
-          ).map((t) => {
-            const active = settings.theme === t.name;
+          ).map((th) => {
+            const active = settings.theme === th.name;
             return (
               <Pressable
-                key={t.name}
+                key={th.name}
                 onPress={() => {
-                  setTheme(t.name);
+                  setTheme(th.name);
                   refreshAllWidgets().catch(() => {});
                 }}
                 style={[
                   styles.segmentBtn,
                   { backgroundColor: active ? palette.primary : palette.surfaceAlt, flex: 1 },
+                ]}
+              >
+                <Text style={{ color: active ? palette.buttonText : palette.text, fontWeight: '600' }}>
+                  {th.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('language_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('language_help')}</Text>
+        <View style={styles.langGrid}>
+          <Pressable
+            onPress={() => setLocale(null)}
+            style={[
+              styles.langChip,
+              {
+                backgroundColor: isAutoLocale ? palette.primary : palette.surfaceAlt,
+                borderColor: palette.border,
+              },
+            ]}
+          >
+            <Text
+              style={{
+                color: isAutoLocale ? palette.buttonText : palette.text,
+                fontWeight: '600',
+              }}
+            >
+              {t('language_auto')}
+            </Text>
+          </Pressable>
+          {SUPPORTED_LOCALES.map((loc: Locale) => {
+            const active = !isAutoLocale && activeLocale === loc;
+            return (
+              <Pressable
+                key={loc}
+                onPress={() => setLocale(loc)}
+                style={[
+                  styles.langChip,
+                  {
+                    backgroundColor: active ? palette.primary : palette.surfaceAlt,
+                    borderColor: palette.border,
+                  },
                 ]}
               >
                 <Text
@@ -414,7 +442,7 @@ export default function DataScreen() {
                     fontWeight: '600',
                   }}
                 >
-                  {t.label}
+                  {LOCALE_NAMES[loc]}
                 </Text>
               </Pressable>
             );
@@ -422,9 +450,7 @@ export default function DataScreen() {
         </View>
       </View>
 
-      <Text style={[styles.footnote, { color: palette.textMuted }]}>
-        All data is stored on this device only. No backend, no analytics, no tracking.
-      </Text>
+      <Text style={[styles.footnote, { color: palette.textMuted }]}>{t('privacy_footer')}</Text>
       <View style={{ height: 24 }} />
     </ScrollView>
   );
@@ -435,18 +461,8 @@ const styles = StyleSheet.create({
   h2: { fontSize: 18, fontWeight: '700', marginBottom: 8 },
   help: { fontSize: 13, marginBottom: 10 },
   section: { borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 16 },
-  primaryBtn: {
-    borderRadius: 14,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  secondaryBtn: {
-    borderRadius: 14,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 10,
-  },
+  primaryBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
+  secondaryBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 10 },
   btnText: { fontSize: 15, fontWeight: '700' },
   rowBetween: {
     flexDirection: 'row',
@@ -463,15 +479,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 6,
   },
-  segment: {
-    flexDirection: 'row',
-    gap: 6,
-  },
+  segment: { flexDirection: 'row', gap: 6 },
   segmentBtn: {
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 999,
     alignItems: 'center',
+  },
+  langGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  langChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 999,
+    borderWidth: 1,
   },
   footnote: {
     fontSize: 12,

@@ -1,12 +1,12 @@
 import { NavigationContainer, DefaultTheme, DarkTheme, Theme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from './themes/ThemeContext';
 import HomeScreen from './screens/HomeScreen';
 import InsightsScreen from './screens/InsightsScreen';
-import DataScreen from './screens/DataScreen';
+import SettingsScreen from './screens/SettingsScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -15,7 +15,7 @@ function TabIcon({ symbol, color }: { symbol: string; color: string }) {
 }
 
 function Nav() {
-  const { palette, ready } = useApp();
+  const { palette, ready, t, rtl } = useApp();
 
   if (!ready) {
     return (
@@ -38,42 +38,49 @@ function Nav() {
     },
   };
 
+  const containerStyle =
+    Platform.OS === 'web' ? ({ flex: 1, direction: rtl ? 'rtl' : 'ltr' } as any) : { flex: 1 };
+
   return (
-    <NavigationContainer theme={navTheme}>
-      <Tab.Navigator
-        screenOptions={{
-          headerStyle: { backgroundColor: palette.surface },
-          headerTitleStyle: { color: palette.text, fontWeight: '700' },
-          tabBarStyle: { backgroundColor: palette.surface, borderTopColor: palette.border },
-          tabBarActiveTintColor: palette.primary,
-          tabBarInactiveTintColor: palette.textMuted,
-        }}
-      >
-        <Tab.Screen
-          name="Home"
-          component={HomeScreen}
-          options={{
-            title: 'Period',
-            tabBarIcon: ({ color }) => <TabIcon symbol="●" color={color} />,
+    <View style={containerStyle}>
+      <NavigationContainer theme={navTheme}>
+        <Tab.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: palette.surface },
+            headerTitleStyle: { color: palette.text, fontWeight: '700' },
+            tabBarStyle: { backgroundColor: palette.surface, borderTopColor: palette.border },
+            tabBarActiveTintColor: palette.primary,
+            tabBarInactiveTintColor: palette.textMuted,
           }}
-        />
-        <Tab.Screen
-          name="Insights"
-          component={InsightsScreen}
-          options={{
-            tabBarIcon: ({ color }) => <TabIcon symbol="▲" color={color} />,
-          }}
-        />
-        <Tab.Screen
-          name="Data"
-          component={DataScreen}
-          options={{
-            tabBarIcon: ({ color }) => <TabIcon symbol="◧" color={color} />,
-          }}
-        />
-      </Tab.Navigator>
-      <StatusBar style={palette.name === 'dark-blue' ? 'light' : 'dark'} />
-    </NavigationContainer>
+        >
+          <Tab.Screen
+            name="Home"
+            component={HomeScreen}
+            options={{
+              title: t('tab_home'),
+              tabBarIcon: ({ color }) => <TabIcon symbol="●" color={color} />,
+            }}
+          />
+          <Tab.Screen
+            name="Insights"
+            component={InsightsScreen}
+            options={{
+              title: t('tab_insights'),
+              tabBarIcon: ({ color }) => <TabIcon symbol="▲" color={color} />,
+            }}
+          />
+          <Tab.Screen
+            name="Settings"
+            component={SettingsScreen}
+            options={{
+              title: t('tab_settings'),
+              tabBarIcon: ({ color }) => <TabIcon symbol="◧" color={color} />,
+            }}
+          />
+        </Tab.Navigator>
+        <StatusBar style={palette.name === 'dark-blue' ? 'light' : 'dark'} />
+      </NavigationContainer>
+    </View>
   );
 }
 

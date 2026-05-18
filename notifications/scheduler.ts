@@ -7,12 +7,17 @@ import {
   todayStr,
 } from '../storage/cycles';
 import { AppState } from '../storage/store';
+import { createT, resolveLocale, T } from '../i18n';
 
 export const EMAIL_NOTIF_ID_PREFIX = 'email-export-';
 export const UPCOMING_NOTIF_ID = 'upcoming-period';
 
 function isAvailable() {
   return Platform.OS !== 'web';
+}
+
+function tFor(state: AppState): T {
+  return createT(resolveLocale(state.settings.locale));
 }
 
 async function safeCancel(identifier: string) {
@@ -45,12 +50,14 @@ export async function scheduleEmailReminder(state: AppState): Promise<void> {
   const repeats = true;
   const seconds = state.settings.email.frequency === 'weekly' ? 7 * 24 * 3600 : 30 * 24 * 3600;
 
+  const t = tFor(state);
+
   try {
     await Notifications.scheduleNotificationAsync({
       identifier: `${EMAIL_NOTIF_ID_PREFIX}recurring`,
       content: {
-        title: 'Time to email your period data',
-        body: 'Tap to open a draft with your latest export attached.',
+        title: t('email_notif_title'),
+        body: t('email_notif_body'),
         data: { kind: 'email-export' },
       },
       trigger: { seconds, repeats } as any,
@@ -77,12 +84,17 @@ export async function rescheduleUpcomingReminder(state: AppState): Promise<void>
 
   if (target.getTime() <= Date.now()) return;
 
+  const t = tFor(state);
+
   try {
     await Notifications.scheduleNotificationAsync({
       identifier: UPCOMING_NOTIF_ID,
       content: {
-        title: 'Your period is coming soon',
-        body: `Predicted to start in about ${leadDays} day${leadDays === 1 ? '' : 's'}.`,
+        title: t('upcoming_notif_title'),
+        body:
+          leadDays === 1
+            ? t('upcoming_notif_body_one', { n: leadDays })
+            : t('upcoming_notif_body_other', { n: leadDays }),
         data: { kind: 'upcoming-period' },
       },
       trigger: { date: target } as any,

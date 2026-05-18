@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Cycle } from './cycles';
+import type { Locale } from '../i18n';
 
 export type ThemeName = 'light-pink' | 'dark-blue';
 
@@ -8,6 +9,7 @@ export type Settings = {
   averageWindow: number;
   defaultCycleLength: number;
   defaultBleedingLength: number;
+  locale: Locale | null;
   email: {
     enabled: boolean;
     frequency: 'weekly' | 'monthly';
@@ -31,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   averageWindow: 6,
   defaultCycleLength: 28,
   defaultBleedingLength: 5,
+  locale: null,
   email: { enabled: false, frequency: 'monthly', recipient: null },
   upcomingReminder: { enabled: false, leadDays: 2 },
 };

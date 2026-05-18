@@ -2,23 +2,22 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import { Palette } from '../themes/palettes';
+import { T } from '../i18n';
 
 type Props = {
   values: number[];
   palette: Palette;
   label: string;
-  unit?: string;
+  t: T;
   height?: number;
 };
 
-export default function TrendChart({ values, palette, label, unit = 'd', height = 160 }: Props) {
+export default function TrendChart({ values, palette, label, t, height = 160 }: Props) {
   if (values.length < 2) {
     return (
       <View style={[styles.empty, { borderColor: palette.border }]}>
         <Text style={[styles.label, { color: palette.text }]}>{label}</Text>
-        <Text style={[styles.emptyText, { color: palette.textMuted }]}>
-          Need at least 2 data points
-        </Text>
+        <Text style={[styles.emptyText, { color: palette.textMuted }]}>{t('chart_empty')}</Text>
       </View>
     );
   }
@@ -49,9 +48,7 @@ export default function TrendChart({ values, palette, label, unit = 'd', height 
     <View style={[styles.container, { borderColor: palette.border, backgroundColor: palette.surface }]}>
       <View style={styles.headerRow}>
         <Text style={[styles.label, { color: palette.text }]}>{label}</Text>
-        <Text style={[styles.mean, { color: palette.textMuted }]}>
-          mean {mean.toFixed(1)}{unit}
-        </Text>
+        <Text style={[styles.mean, { color: palette.textMuted }]}>{t('chart_mean', { value: mean.toFixed(1) })}</Text>
       </View>
       <Svg width={w} height={h}>
         <Line

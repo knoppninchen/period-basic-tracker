@@ -1,15 +1,17 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Palette } from '../themes/palettes';
+import { T } from '../i18n';
 
 export type EventType = 'start' | 'end' | 'ovulation';
 
 type Props = {
   palette: Palette;
+  t: T;
   onPress: (type: EventType) => void;
 };
 
-export default function EventButtons({ palette, onPress }: Props) {
+export default function EventButtons({ palette, t, onPress }: Props) {
   return (
     <View style={styles.row}>
       <Pressable
@@ -19,7 +21,7 @@ export default function EventButtons({ palette, onPress }: Props) {
           { backgroundColor: palette.primary, opacity: pressed ? 0.85 : 1 },
         ]}
       >
-        <Text style={[styles.label, { color: palette.buttonText }]}>Start{`\n`}bleeding</Text>
+        <Text style={[styles.label, { color: palette.buttonText }]}>{t('btn_start_bleeding')}</Text>
       </Pressable>
       <Pressable
         onPress={() => onPress('end')}
@@ -28,7 +30,7 @@ export default function EventButtons({ palette, onPress }: Props) {
           { backgroundColor: palette.primaryLight, opacity: pressed ? 0.85 : 1 },
         ]}
       >
-        <Text style={[styles.label, { color: palette.text }]}>End{`\n`}bleeding</Text>
+        <Text style={[styles.label, { color: palette.text }]}>{t('btn_end_bleeding')}</Text>
       </Pressable>
       <Pressable
         onPress={() => onPress('ovulation')}
@@ -37,7 +39,7 @@ export default function EventButtons({ palette, onPress }: Props) {
           { backgroundColor: palette.ovulation, opacity: pressed ? 0.85 : 1 },
         ]}
       >
-        <Text style={[styles.label, { color: palette.buttonText }]}>Ovulation</Text>
+        <Text style={[styles.label, { color: palette.buttonText }]}>{t('btn_ovulation')}</Text>
       </Pressable>
     </View>
   );

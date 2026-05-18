@@ -1,31 +1,36 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Palette } from '../themes/palettes';
+import { T } from '../i18n';
 
 type Props = {
   days: number | null;
   palette: Palette;
+  t: T;
 };
 
-export default function NextPeriodCard({ days, palette }: Props) {
+export default function NextPeriodCard({ days, palette, t }: Props) {
   const insufficient = days === null;
   const overdue = !insufficient && days < 0;
-  const today = !insufficient && days === 0;
+  const isToday = !insufficient && days === 0;
 
   let big: string;
   let label: string;
   if (insufficient) {
-    big = '—';
-    label = 'Log 2 cycles to see prediction';
-  } else if (today) {
-    big = 'today';
-    label = 'Next period predicted';
+    big = t('none_dash');
+    label = t('next_period_card_empty');
+  } else if (isToday) {
+    big = t('next_period_today');
+    label = t('next_period_today_label');
   } else if (overdue) {
-    big = `${-days}d`;
-    label = 'overdue';
+    big = t('next_period_overdue', { n: -days });
+    label = t('next_period_overdue_label');
   } else {
-    big = `${days}`;
-    label = days === 1 ? 'day until next period' : 'days until next period';
+    big = t('next_period_days', { n: days });
+    label =
+      days === 1
+        ? t('next_period_days_label_one')
+        : t('next_period_days_label_other');
   }
 
   return (

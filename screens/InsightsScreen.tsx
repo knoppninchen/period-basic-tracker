@@ -6,7 +6,7 @@ import { useApp } from '../themes/ThemeContext';
 import NumberStepper from '../components/NumberStepper';
 
 export default function InsightsScreen() {
-  const { state, setState, palette } = useApp();
+  const { state, setState, palette, t } = useApp();
   const { settings } = state;
   const cl = cycleLengths(state.cycles);
   const bl = bleedingLengths(state.cycles);
@@ -22,16 +22,14 @@ export default function InsightsScreen() {
       style={{ flex: 1, backgroundColor: palette.background }}
       contentContainerStyle={{ padding: 16 }}
     >
-      <Text style={[styles.h1, { color: palette.text }]}>Insights</Text>
+      <Text style={[styles.h1, { color: palette.text }]}>{t('insights_title')}</Text>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Defaults</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>
-          Used as a fallback until you have logged 2 cycles.
-        </Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('defaults_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>{t('defaults_help')}</Text>
         <NumberStepper
           palette={palette}
-          label="Typical cycle length (days)"
+          label={t('typical_cycle_length')}
           value={settings.defaultCycleLength}
           min={15}
           max={60}
@@ -39,7 +37,7 @@ export default function InsightsScreen() {
         />
         <NumberStepper
           palette={palette}
-          label="Typical bleeding length (days)"
+          label={t('typical_bleeding_length')}
           value={settings.defaultBleedingLength}
           min={1}
           max={14}
@@ -47,7 +45,7 @@ export default function InsightsScreen() {
         />
         <NumberStepper
           palette={palette}
-          label="Rolling-average window (N cycles)"
+          label={t('rolling_average_window')}
           value={settings.averageWindow}
           min={2}
           max={24}
@@ -56,26 +54,30 @@ export default function InsightsScreen() {
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>Stats</Text>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('stats_section')}</Text>
         <Text style={[styles.statRow, { color: palette.text }]}>
-          Cycles logged: <Text style={{ fontWeight: '700' }}>{state.cycles.length}</Text>
+          {t('cycles_logged')} <Text style={{ fontWeight: '700' }}>{state.cycles.length}</Text>
         </Text>
         <Text style={[styles.statRow, { color: palette.text }]}>
-          Mean cycle length:{' '}
+          {t('mean_cycle_length')}{' '}
           <Text style={{ fontWeight: '700' }}>
-            {meanCl !== null ? `${meanCl.toFixed(1)} d (±${stdDev(cl).toFixed(1)})` : '—'}
+            {meanCl !== null
+              ? t('stat_value', { value: meanCl.toFixed(1), sd: stdDev(cl).toFixed(1) })
+              : t('none_dash')}
           </Text>
         </Text>
         <Text style={[styles.statRow, { color: palette.text }]}>
-          Mean bleeding length:{' '}
+          {t('mean_bleeding_length')}{' '}
           <Text style={{ fontWeight: '700' }}>
-            {meanBl !== null ? `${meanBl.toFixed(1)} d (±${stdDev(bl).toFixed(1)})` : '—'}
+            {meanBl !== null
+              ? t('stat_value', { value: meanBl.toFixed(1), sd: stdDev(bl).toFixed(1) })
+              : t('none_dash')}
           </Text>
         </Text>
       </View>
 
-      <TrendChart values={cl.slice(-12)} palette={palette} label="Cycle length over time" />
-      <TrendChart values={bl.slice(-12)} palette={palette} label="Bleeding length over time" />
+      <TrendChart values={cl.slice(-12)} palette={palette} t={t} label={t('chart_cycle_length')} />
+      <TrendChart values={bl.slice(-12)} palette={palette} t={t} label={t('chart_bleeding_length')} />
       <View style={{ height: 24 }} />
     </ScrollView>
   );

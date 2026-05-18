@@ -18,7 +18,7 @@ import { rescheduleUpcomingReminder } from '../notifications/scheduler';
 import { refreshAllWidgets } from '../widget/refreshWidget';
 
 export default function HomeScreen() {
-  const { state, setState, palette } = useApp();
+  const { state, setState, palette, t, locale } = useApp();
   const [modalType, setModalType] = useState<EventType | null>(null);
 
   const today = todayStr();
@@ -57,9 +57,10 @@ export default function HomeScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: palette.background }}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <NextPeriodCard days={daysUntil} palette={palette} />
+        <NextPeriodCard days={daysUntil} palette={palette} t={t} />
         <View style={[styles.calendarWrap, { borderColor: palette.border, backgroundColor: palette.surface }]}>
           <Calendar
+            key={locale}
             markingType="custom"
             markedDates={markings}
             theme={{
@@ -72,13 +73,14 @@ export default function HomeScreen() {
             }}
           />
         </View>
-        <EventButtons palette={palette} onPress={setModalType} />
+        <EventButtons palette={palette} t={t} onPress={setModalType} />
         <View style={{ height: 24 }} />
       </ScrollView>
       <LogEventModal
         visible={modalType !== null}
         type={modalType}
         palette={palette}
+        t={t}
         onCancel={() => setModalType(null)}
         onConfirm={handleConfirm}
       />
