@@ -86,7 +86,7 @@ const outDir = join(__dirname, '..', 'assets');
 writeFileSync(join(outDir, 'icon.png'), makePng(1024, 1024, PINK, 225));
 // adaptive-icon.png: flat square — Android system applies the mask shape
 writeFileSync(join(outDir, 'adaptive-icon.png'), makePng(1024, 1024, PINK, 0));
-// splash and favicon: small, no rounding needed
 writeFileSync(join(outDir, 'splash-icon.png'), makePng(512, 512, PINK, 0));
-writeFileSync(join(outDir, 'favicon.png'), makePng(64, 64, PINK, 0));
+// favicon: 64px, ~22% corner radius = 14px
+writeFileSync(join(outDir, 'favicon.png'), makePng(64, 64, PINK, 14));
 console.log('Wrote pink icons to', outDir);
