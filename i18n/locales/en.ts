@@ -129,6 +129,107 @@ const en = {
   pregnancy_end_confirm_title: 'End pregnancy?',
   pregnancy_end_confirm_body:
     'This switches back to the cycle view. Your logged cycles are preserved.',
+
+  tab_info: 'Info',
+  info_title: 'Information',
+  info_disclaimer:
+    'This is general information, not medical advice. For your specific situation, talk to a clinician.',
+
+  info_tab_cycle: 'Cycle',
+  info_tab_colors: 'Colors',
+  info_tab_prevention: 'Prevention',
+  info_tab_pregnancy: 'Pregnancy',
+
+  info_cycle_title: 'How the menstrual cycle works',
+  info_cycle_intro:
+    'The menstrual cycle is the monthly process your body goes through in preparation for possible pregnancy. It is counted from day 1 of one period to day 1 of the next.',
+  info_cycle_length:
+    'Average length: 21 to 35 days. Some variation between cycles is normal.',
+  info_cycle_phases_title: 'The four phases',
+  info_cycle_phase_menstruation_title: 'Menstruation (about days 1–5)',
+  info_cycle_phase_menstruation_body:
+    'The uterine lining sheds — this is your period.',
+  info_cycle_phase_follicular_title: 'Follicular phase (about days 1–13)',
+  info_cycle_phase_follicular_body:
+    'Estrogen rises, follicles grow in the ovary, the uterine lining starts to rebuild.',
+  info_cycle_phase_ovulation_title: 'Ovulation (around day 14)',
+  info_cycle_phase_ovulation_body:
+    'A mature egg is released. The fertile window is about 5 days before ovulation plus the day itself.',
+  info_cycle_phase_luteal_title: 'Luteal phase (about days 15–28)',
+  info_cycle_phase_luteal_body:
+    'Progesterone rises. If no pregnancy, hormones drop and the next period starts.',
+  info_cycle_note:
+    'Cycle length is affected by stress, sleep, illness, weight changes, hormones, and many other factors. Tracking helps you see your own pattern.',
+
+  info_colors_title: 'Period colors and what they mean',
+  info_colors_intro:
+    'Colour mostly reflects how old the blood is — newer blood is brighter, older blood is darker. Here is a quick guide.',
+  info_color_bright_red: 'Bright red',
+  info_color_bright_red_desc:
+    'Fresh, normal flow. Common during the heaviest days.',
+  info_color_dark_red: 'Dark red',
+  info_color_dark_red_desc:
+    'Slightly older blood — common at the start or end of a period.',
+  info_color_brown: 'Brown',
+  info_color_brown_desc:
+    'Older blood, often at the very end of a period or as spotting.',
+  info_color_pink: 'Pink',
+  info_color_pink_desc:
+    'Light blood mixed with cervical fluid. Can be early bleeding or spotting.',
+  info_color_orange: 'Orange',
+  info_color_orange_desc:
+    'Blood mixed with cervical fluid. Usually fine, but with an unusual odour it can indicate infection — see a clinician.',
+  info_color_grey: 'Grey',
+  info_color_grey_desc:
+    'Can indicate infection or, rarely, miscarriage. See a clinician.',
+  info_color_black: 'Black',
+  info_color_black_desc:
+    'Very old blood. Often normal at the start or end of a period. If it persists, see a clinician.',
+
+  info_prevention_title: 'Pregnancy prevention',
+  info_prevention_intro:
+    'No method is 100% effective except not having vaginal sex. The percentages below are typical-use failure rates over one year — how often pregnancy happens with real-world use.',
+  info_prevention_pill_title: 'Pill, patch, or ring (~7%)',
+  info_prevention_pill_body: 'Daily, weekly, or monthly hormonal contraception.',
+  info_prevention_iud_title: 'IUD, hormonal or copper (<1%)',
+  info_prevention_iud_body:
+    'Long-acting and reversible. Inserted by a clinician, lasts 3 to 10 years.',
+  info_prevention_implant_title: 'Implant (<1%)',
+  info_prevention_implant_body:
+    'A small rod placed under the skin of the arm. Lasts about 3 years.',
+  info_prevention_injection_title: 'Injection (~4%)',
+  info_prevention_injection_body: 'Hormonal shot every 12 weeks.',
+  info_prevention_condom_title: 'Condoms (~13%)',
+  info_prevention_condom_body:
+    'External or internal. Also reduce risk of sexually transmitted infections.',
+  info_prevention_fertility_title: 'Fertility-awareness methods (~12–24%)',
+  info_prevention_fertility_body:
+    'Tracking ovulation, basal temperature, and cervical fluid. Requires discipline and is sensitive to cycle changes.',
+  info_prevention_ec_title: 'Emergency contraception',
+  info_prevention_ec_body:
+    'Pills, or a copper IUD, within 72 to 120 hours after unprotected sex.',
+  info_prevention_note:
+    'Cycle-tracking apps alone are not reliable contraception. Talk to a clinician about which method fits your health and life.',
+
+  info_pregnancy_title: 'How pregnancy works',
+  info_pregnancy_intro:
+    'Pregnancy begins when a sperm fertilises an egg, usually in a fallopian tube. The fertilised egg implants in the uterus about 6 to 10 days later.',
+  info_pregnancy_lmp:
+    'Pregnancy is officially counted from the first day of your last menstrual period (LMP), not from the day of conception. The LMP is a known date; conception is usually about 2 weeks later.',
+  info_pregnancy_length:
+    'Total length: about 40 weeks from LMP (around 38 weeks from conception). 37 to 42 weeks counts as full term.',
+  info_pregnancy_trimesters_title: 'The three trimesters',
+  info_pregnancy_trimester_1_title: 'First (week 1–12)',
+  info_pregnancy_trimester_1_body:
+    'Major organs form. Most miscarriages happen during this phase.',
+  info_pregnancy_trimester_2_title: 'Second (week 13–26)',
+  info_pregnancy_trimester_2_body:
+    'The baby grows quickly. First movements are usually felt between 16 and 22 weeks.',
+  info_pregnancy_trimester_3_title: 'Third (week 27–40)',
+  info_pregnancy_trimester_3_body:
+    'The baby gains weight and prepares for birth.',
+  info_pregnancy_signs:
+    'Early signs vary widely and can include a missed period, breast tenderness, nausea, fatigue, and frequent urination. Confirm with a urine or blood test, then book a prenatal appointment.',
 };
 
 export type Messages = typeof en;

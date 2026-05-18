@@ -132,6 +132,108 @@ const de: Messages = {
   pregnancy_end_confirm_title: 'Schwangerschaft beenden?',
   pregnancy_end_confirm_body:
     'Damit wechselst du zurück zur Zyklusansicht. Deine erfassten Zyklen bleiben erhalten.',
+
+  tab_info: 'Info',
+  info_title: 'Information',
+  info_disclaimer:
+    'Dies sind allgemeine Informationen, keine medizinische Beratung. Sprich für deine individuelle Situation mit einer Ärztin oder einem Arzt.',
+
+  info_tab_cycle: 'Zyklus',
+  info_tab_colors: 'Farben',
+  info_tab_prevention: 'Verhütung',
+  info_tab_pregnancy: 'Schwangerschaft',
+
+  info_cycle_title: 'Wie der Menstruationszyklus funktioniert',
+  info_cycle_intro:
+    'Der Menstruationszyklus ist der monatliche Vorgang, mit dem sich der Körper auf eine mögliche Schwangerschaft vorbereitet. Er wird vom 1. Tag einer Periode bis zum 1. Tag der nächsten gezählt.',
+  info_cycle_length:
+    'Durchschnittliche Länge: 21 bis 35 Tage. Schwankungen zwischen Zyklen sind normal.',
+  info_cycle_phases_title: 'Die vier Phasen',
+  info_cycle_phase_menstruation_title: 'Menstruation (ca. Tag 1–5)',
+  info_cycle_phase_menstruation_body:
+    'Die Gebärmutterschleimhaut wird abgestoßen — das ist deine Periode.',
+  info_cycle_phase_follicular_title: 'Follikelphase (ca. Tag 1–13)',
+  info_cycle_phase_follicular_body:
+    'Östrogen steigt, Follikel reifen im Eierstock, die Schleimhaut baut sich neu auf.',
+  info_cycle_phase_ovulation_title: 'Eisprung (etwa Tag 14)',
+  info_cycle_phase_ovulation_body:
+    'Eine reife Eizelle wird freigesetzt. Das fruchtbare Fenster umfasst etwa 5 Tage vor dem Eisprung und den Eisprungtag selbst.',
+  info_cycle_phase_luteal_title: 'Gelbkörperphase (ca. Tag 15–28)',
+  info_cycle_phase_luteal_body:
+    'Progesteron steigt. Ohne Schwangerschaft fallen die Hormone ab und die nächste Periode beginnt.',
+  info_cycle_note:
+    'Stress, Schlaf, Krankheit, Gewichtsänderungen, Hormone und vieles mehr beeinflussen die Zykluslänge. Die Erfassung zeigt dir dein eigenes Muster.',
+
+  info_colors_title: 'Periodenfarben und was sie bedeuten',
+  info_colors_intro:
+    'Die Farbe zeigt vor allem, wie alt das Blut ist — frisches Blut ist heller, älteres dunkler. Ein kurzer Überblick.',
+  info_color_bright_red: 'Hellrot',
+  info_color_bright_red_desc:
+    'Frischer, normaler Fluss. Häufig an den stärksten Tagen.',
+  info_color_dark_red: 'Dunkelrot',
+  info_color_dark_red_desc:
+    'Etwas älteres Blut — häufig zu Beginn oder Ende der Periode.',
+  info_color_brown: 'Braun',
+  info_color_brown_desc:
+    'Älteres Blut, oft ganz am Ende der Periode oder als Schmierblutung.',
+  info_color_pink: 'Rosa',
+  info_color_pink_desc:
+    'Leichtes Blut, vermischt mit Zervixschleim. Kann ein früher Beginn oder eine Schmierblutung sein.',
+  info_color_orange: 'Orange',
+  info_color_orange_desc:
+    'Blut vermischt mit Zervixschleim. Meist normal, mit ungewöhnlichem Geruch jedoch möglicher Hinweis auf eine Infektion — bitte ärztlich abklären.',
+  info_color_grey: 'Grau',
+  info_color_grey_desc:
+    'Kann auf eine Infektion oder selten auf eine Fehlgeburt hinweisen. Bitte ärztlich abklären.',
+  info_color_black: 'Schwarz',
+  info_color_black_desc:
+    'Sehr altes Blut. Häufig normal zu Beginn oder Ende der Periode. Bei Dauer ärztlich abklären.',
+
+  info_prevention_title: 'Schwangerschaftsverhütung',
+  info_prevention_intro:
+    'Keine Methode ist zu 100% sicher — außer kein vaginaler Geschlechtsverkehr. Die Prozentangaben sind typische Fehlerraten pro Jahr (Pearl-Index für gebräuchliche Anwendung).',
+  info_prevention_pill_title: 'Pille, Pflaster oder Ring (~7%)',
+  info_prevention_pill_body:
+    'Hormonelle Verhütung täglich, wöchentlich oder monatlich.',
+  info_prevention_iud_title: 'Spirale, hormonell oder Kupfer (<1%)',
+  info_prevention_iud_body:
+    'Langwirksam und reversibel. Wird von einer Ärztin eingesetzt, hält 3 bis 10 Jahre.',
+  info_prevention_implant_title: 'Hormonimplantat (<1%)',
+  info_prevention_implant_body:
+    'Ein kleines Stäbchen unter der Haut des Oberarms. Wirkt etwa 3 Jahre.',
+  info_prevention_injection_title: 'Drei-Monats-Spritze (~4%)',
+  info_prevention_injection_body: 'Hormonspritze alle 12 Wochen.',
+  info_prevention_condom_title: 'Kondome (~13%)',
+  info_prevention_condom_body:
+    'Außen oder innen. Schützen zusätzlich vor sexuell übertragbaren Infektionen.',
+  info_prevention_fertility_title: 'Natürliche Familienplanung (~12–24%)',
+  info_prevention_fertility_body:
+    'Beobachtung von Eisprung, Basaltemperatur und Zervixschleim. Erfordert Disziplin und ist anfällig für Zyklusänderungen.',
+  info_prevention_ec_title: 'Notfallverhütung',
+  info_prevention_ec_body:
+    'Pille danach oder Kupferspirale innerhalb von 72 bis 120 Stunden nach ungeschütztem Sex.',
+  info_prevention_note:
+    'Zyklus-Apps allein sind keine zuverlässige Verhütung. Sprich mit einer Ärztin, welche Methode zu dir passt.',
+
+  info_pregnancy_title: 'Wie eine Schwangerschaft abläuft',
+  info_pregnancy_intro:
+    'Eine Schwangerschaft beginnt, wenn ein Spermium eine Eizelle befruchtet, meist im Eileiter. Die befruchtete Eizelle nistet sich etwa 6 bis 10 Tage später in der Gebärmutter ein.',
+  info_pregnancy_lmp:
+    'Eine Schwangerschaft wird offiziell vom ersten Tag der letzten Periode (LMP) gerechnet, nicht vom Tag der Empfängnis. Der LMP ist ein bekanntes Datum; die Empfängnis liegt meist etwa 2 Wochen später.',
+  info_pregnancy_length:
+    'Gesamtdauer: ca. 40 Wochen ab LMP (etwa 38 Wochen ab Empfängnis). 37 bis 42 Wochen gelten als „termingerecht“.',
+  info_pregnancy_trimesters_title: 'Die drei Trimester',
+  info_pregnancy_trimester_1_title: 'Erstes (Woche 1–12)',
+  info_pregnancy_trimester_1_body:
+    'Die wichtigsten Organe bilden sich. Die meisten Fehlgeburten ereignen sich in dieser Phase.',
+  info_pregnancy_trimester_2_title: 'Zweites (Woche 13–26)',
+  info_pregnancy_trimester_2_body:
+    'Das Baby wächst schnell. Erste Bewegungen werden meist zwischen Woche 16 und 22 spürbar.',
+  info_pregnancy_trimester_3_title: 'Drittes (Woche 27–40)',
+  info_pregnancy_trimester_3_body:
+    'Das Baby nimmt an Gewicht zu und bereitet sich auf die Geburt vor.',
+  info_pregnancy_signs:
+    'Frühzeichen sind sehr unterschiedlich und können ausbleibende Periode, Brustspannen, Übelkeit, Müdigkeit und häufiges Wasserlassen umfassen. Sicher bestätigen lässt es sich mit einem Urin- oder Bluttest, danach Vorsorgetermin vereinbaren.',
 };
 
 export default de;

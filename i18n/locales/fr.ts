@@ -132,6 +132,108 @@ const fr: Messages = {
   pregnancy_end_confirm_title: 'Terminer la grossesse ?',
   pregnancy_end_confirm_body:
     'Cela revient à la vue cycles. Tes cycles enregistrés sont conservés.',
+
+  tab_info: 'Info',
+  info_title: 'Information',
+  info_disclaimer:
+    'Ce sont des informations générales, pas un avis médical. Pour ta situation, parles-en à un·e professionnel·le de santé.',
+
+  info_tab_cycle: 'Cycle',
+  info_tab_colors: 'Couleurs',
+  info_tab_prevention: 'Contraception',
+  info_tab_pregnancy: 'Grossesse',
+
+  info_cycle_title: 'Comment fonctionne le cycle menstruel',
+  info_cycle_intro:
+    'Le cycle menstruel est le processus mensuel par lequel le corps se prépare à une éventuelle grossesse. Il se compte du 1er jour des règles au 1er jour des règles suivantes.',
+  info_cycle_length:
+    'Durée moyenne : 21 à 35 jours. Une certaine variation entre cycles est normale.',
+  info_cycle_phases_title: 'Les quatre phases',
+  info_cycle_phase_menstruation_title: 'Menstruations (env. jours 1–5)',
+  info_cycle_phase_menstruation_body:
+    'L’endomètre se détache — ce sont les règles.',
+  info_cycle_phase_follicular_title: 'Phase folliculaire (env. jours 1–13)',
+  info_cycle_phase_follicular_body:
+    'L’œstrogène augmente, des follicules grandissent dans l’ovaire et l’endomètre se reconstruit.',
+  info_cycle_phase_ovulation_title: 'Ovulation (autour du jour 14)',
+  info_cycle_phase_ovulation_body:
+    'Un ovule mature est libéré. La fenêtre de fertilité couvre environ 5 jours avant l’ovulation plus le jour même.',
+  info_cycle_phase_luteal_title: 'Phase lutéale (env. jours 15–28)',
+  info_cycle_phase_luteal_body:
+    'La progestérone augmente. En l’absence de grossesse, les hormones chutent et les règles suivantes commencent.',
+  info_cycle_note:
+    'La durée du cycle dépend du stress, du sommeil, des maladies, des variations de poids, des hormones et de bien d’autres facteurs. Le suivi te montre ton propre rythme.',
+
+  info_colors_title: 'Couleurs des règles et ce qu’elles signifient',
+  info_colors_intro:
+    'La couleur reflète surtout l’âge du sang : plus il est récent, plus il est vif ; plus il est ancien, plus il est foncé. Petit guide rapide.',
+  info_color_bright_red: 'Rouge vif',
+  info_color_bright_red_desc:
+    'Flux frais et normal. Fréquent les jours les plus abondants.',
+  info_color_dark_red: 'Rouge foncé',
+  info_color_dark_red_desc:
+    'Sang un peu plus ancien — fréquent au début ou à la fin des règles.',
+  info_color_brown: 'Marron',
+  info_color_brown_desc:
+    'Sang ancien, souvent à la toute fin des règles ou en spotting.',
+  info_color_pink: 'Rose',
+  info_color_pink_desc:
+    'Sang léger mêlé à la glaire cervicale. Peut être un début de règles ou un spotting.',
+  info_color_orange: 'Orange',
+  info_color_orange_desc:
+    'Sang mêlé à la glaire. Souvent normal, mais avec une odeur inhabituelle, possible signe d’infection — consulte.',
+  info_color_grey: 'Gris',
+  info_color_grey_desc:
+    'Peut indiquer une infection ou, plus rarement, une fausse couche. Consulte un professionnel.',
+  info_color_black: 'Noir',
+  info_color_black_desc:
+    'Sang très ancien. Souvent normal au début ou à la fin des règles. Si cela persiste, consulte.',
+
+  info_prevention_title: 'Contraception',
+  info_prevention_intro:
+    'Aucune méthode n’est efficace à 100 %, sauf l’abstinence de rapports vaginaux. Les pourcentages sont des taux d’échec en usage typique sur un an — combien de grossesses surviennent en utilisation réelle.',
+  info_prevention_pill_title: 'Pilule, patch ou anneau (~7 %)',
+  info_prevention_pill_body:
+    'Contraception hormonale quotidienne, hebdomadaire ou mensuelle.',
+  info_prevention_iud_title: 'DIU, hormonal ou cuivre (<1 %)',
+  info_prevention_iud_body:
+    'Longue durée, réversible. Posé par un·e professionnel·le, tient 3 à 10 ans.',
+  info_prevention_implant_title: 'Implant (<1 %)',
+  info_prevention_implant_body:
+    'Petit bâtonnet placé sous la peau du bras. Dure environ 3 ans.',
+  info_prevention_injection_title: 'Injection (~4 %)',
+  info_prevention_injection_body: 'Injection hormonale toutes les 12 semaines.',
+  info_prevention_condom_title: 'Préservatifs (~13 %)',
+  info_prevention_condom_body:
+    'Externe ou interne. Réduisent aussi le risque d’IST.',
+  info_prevention_fertility_title: 'Méthodes naturelles (~12–24 %)',
+  info_prevention_fertility_body:
+    'Suivi de l’ovulation, de la température et de la glaire cervicale. Demande de la rigueur et est sensible aux variations.',
+  info_prevention_ec_title: 'Contraception d’urgence',
+  info_prevention_ec_body:
+    'Pilule ou DIU au cuivre dans les 72 à 120 heures après un rapport non protégé.',
+  info_prevention_note:
+    'Les applis de suivi seules ne sont pas une contraception fiable. Parle avec un·e professionnel·le pour choisir la méthode qui te convient.',
+
+  info_pregnancy_title: 'Comment fonctionne la grossesse',
+  info_pregnancy_intro:
+    'La grossesse commence quand un spermatozoïde féconde un ovule, généralement dans une trompe. L’œuf fécondé s’implante dans l’utérus environ 6 à 10 jours plus tard.',
+  info_pregnancy_lmp:
+    'La grossesse est officiellement comptée à partir du premier jour des dernières règles (DDR), pas du jour de la conception. La DDR est une date connue ; la conception a lieu environ 2 semaines plus tard.',
+  info_pregnancy_length:
+    'Durée totale : environ 40 semaines depuis la DDR (environ 38 depuis la conception). De 37 à 42 semaines est considéré à terme.',
+  info_pregnancy_trimesters_title: 'Les trois trimestres',
+  info_pregnancy_trimester_1_title: 'Premier (semaines 1–12)',
+  info_pregnancy_trimester_1_body:
+    'Les organes majeurs se forment. La plupart des fausses couches arrivent à cette phase.',
+  info_pregnancy_trimester_2_title: 'Deuxième (semaines 13–26)',
+  info_pregnancy_trimester_2_body:
+    'Le bébé grandit vite. Les premiers mouvements sont perçus généralement entre 16 et 22 semaines.',
+  info_pregnancy_trimester_3_title: 'Troisième (semaines 27–40)',
+  info_pregnancy_trimester_3_body:
+    'Le bébé prend du poids et se prépare à la naissance.',
+  info_pregnancy_signs:
+    'Les premiers signes varient beaucoup : absence de règles, seins sensibles, nausées, fatigue, envies fréquentes d’uriner. Confirme par un test urinaire ou sanguin, puis prends un rendez-vous prénatal.',
 };
 
 export default fr;

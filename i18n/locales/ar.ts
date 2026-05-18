@@ -132,6 +132,108 @@ const ar: Messages = {
   pregnancy_end_confirm_title: 'إنهاء الحمل؟',
   pregnancy_end_confirm_body:
     'سيعيدكِ ذلك إلى عرض الدورات. تُحفظ الدورات المسجلة كما هي.',
+
+  tab_info: 'معلومات',
+  info_title: 'معلومات',
+  info_disclaimer:
+    'هذه معلومات عامة وليست استشارة طبية. لحالتك الخاصة، استشيري مقدم الرعاية الصحية.',
+
+  info_tab_cycle: 'الدورة',
+  info_tab_colors: 'الألوان',
+  info_tab_prevention: 'الوقاية',
+  info_tab_pregnancy: 'الحمل',
+
+  info_cycle_title: 'كيف تعمل الدورة الشهرية',
+  info_cycle_intro:
+    'الدورة الشهرية هي العملية الشهرية التي يستعد بها الجسم لحمل محتمل. تُحتسب من اليوم الأول للدورة إلى اليوم الأول للدورة التالية.',
+  info_cycle_length:
+    'المدة المتوسطة: من 21 إلى 35 يوماً. وجود اختلاف بسيط بين الدورات أمر طبيعي.',
+  info_cycle_phases_title: 'المراحل الأربع',
+  info_cycle_phase_menstruation_title: 'الحيض (تقريباً اليوم 1–5)',
+  info_cycle_phase_menstruation_body:
+    'تتساقط بطانة الرحم — وهذه هي الدورة.',
+  info_cycle_phase_follicular_title: 'الطور الجريبي (تقريباً اليوم 1–13)',
+  info_cycle_phase_follicular_body:
+    'يرتفع الإستروجين، تنمو الجريبات في المبيض، وتتجدد بطانة الرحم.',
+  info_cycle_phase_ovulation_title: 'الإباضة (حوالي اليوم 14)',
+  info_cycle_phase_ovulation_body:
+    'تُطلَق بويضة ناضجة. النافذة الخصبة حوالي 5 أيام قبل الإباضة بالإضافة إلى يوم الإباضة نفسه.',
+  info_cycle_phase_luteal_title: 'الطور الأصفري (تقريباً اليوم 15–28)',
+  info_cycle_phase_luteal_body:
+    'يرتفع البروجستيرون. إذا لم يحدث حمل، تنخفض الهرمونات وتبدأ الدورة التالية.',
+  info_cycle_note:
+    'تتأثر مدة الدورة بالتوتر والنوم والمرض وتغيرات الوزن والهرمونات وعوامل أخرى. التسجيل يساعدك على رؤية نمطك الخاص.',
+
+  info_colors_title: 'ألوان الدورة وما تعنيه',
+  info_colors_intro:
+    'يعكس اللون عادة عمر الدم: الجديد أفتح والقديم أغمق. دليل سريع.',
+  info_color_bright_red: 'أحمر زاهٍ',
+  info_color_bright_red_desc:
+    'تدفق طازج وطبيعي. شائع في الأيام الأكثر غزارة.',
+  info_color_dark_red: 'أحمر داكن',
+  info_color_dark_red_desc:
+    'دم أقدم قليلاً — شائع في بداية أو نهاية الدورة.',
+  info_color_brown: 'بني',
+  info_color_brown_desc:
+    'دم قديم، غالباً في نهاية الدورة أو كتبقيع بسيط.',
+  info_color_pink: 'وردي',
+  info_color_pink_desc:
+    'دم خفيف ممزوج بمخاط عنق الرحم. قد يكون نزفاً مبكراً أو تبقيعاً.',
+  info_color_orange: 'برتقالي',
+  info_color_orange_desc:
+    'دم ممزوج بمخاط عنق الرحم. عادةً طبيعي، لكنه مع رائحة غير معتادة قد يدل على عدوى — راجعي طبيبتك.',
+  info_color_grey: 'رمادي',
+  info_color_grey_desc:
+    'قد يدل على عدوى، أو نادراً على إجهاض. راجعي مقدم الرعاية.',
+  info_color_black: 'أسود',
+  info_color_black_desc:
+    'دم قديم جداً. غالباً طبيعي في بداية أو نهاية الدورة. إذا استمر، راجعي طبيبتك.',
+
+  info_prevention_title: 'الوقاية من الحمل',
+  info_prevention_intro:
+    'لا توجد طريقة فعّالة 100% سوى الامتناع عن الجماع المهبلي. النسب أدناه هي معدلات الفشل في الاستخدام المعتاد خلال سنة — كم مرة يحدث الحمل في الاستخدام الفعلي.',
+  info_prevention_pill_title: 'حبوب أو لاصقة أو حلقة (~7%)',
+  info_prevention_pill_body:
+    'وسائل هرمونية تُؤخذ يومياً أو أسبوعياً أو شهرياً.',
+  info_prevention_iud_title: 'اللولب، الهرموني أو النحاسي (<1%)',
+  info_prevention_iud_body:
+    'طويل المفعول وقابل للإزالة. يضعه مقدم الرعاية، ويدوم من 3 إلى 10 سنوات.',
+  info_prevention_implant_title: 'الشريحة (<1%)',
+  info_prevention_implant_body:
+    'قضيب صغير يُوضع تحت جلد الذراع. يدوم نحو 3 سنوات.',
+  info_prevention_injection_title: 'الحقنة (~4%)',
+  info_prevention_injection_body: 'حقنة هرمونية كل 12 أسبوعاً.',
+  info_prevention_condom_title: 'الواقي الذكري/الأنثوي (~13%)',
+  info_prevention_condom_body:
+    'خارجي أو داخلي. يقلل أيضاً خطر الأمراض المنقولة جنسياً.',
+  info_prevention_fertility_title: 'طرق الوعي بالخصوبة (~12–24%)',
+  info_prevention_fertility_body:
+    'تتبع الإباضة ودرجة الحرارة الأساسية ومخاط عنق الرحم. يتطلب انضباطاً ويتأثر بتغيرات الدورة.',
+  info_prevention_ec_title: 'الوقاية الطارئة',
+  info_prevention_ec_body:
+    'حبوب أو لولب نحاسي خلال 72 إلى 120 ساعة بعد الجماع غير المحمي.',
+  info_prevention_note:
+    'تطبيقات تتبع الدورة وحدها ليست وسيلة موثوقة. استشيري مقدم الرعاية لاختيار الطريقة المناسبة لك.',
+
+  info_pregnancy_title: 'كيف يحدث الحمل',
+  info_pregnancy_intro:
+    'يبدأ الحمل عند تخصيب الحيوان المنوي للبويضة، عادةً في قناة فالوب. تنغرس البويضة المخصبة في الرحم بعد نحو 6 إلى 10 أيام.',
+  info_pregnancy_lmp:
+    'يُحتسب الحمل رسمياً من أول يوم في آخر دورة شهرية (LMP)، وليس من يوم الإخصاب. LMP تاريخ معروف؛ بينما يحدث الإخصاب عادة بعد نحو أسبوعين.',
+  info_pregnancy_length:
+    'المدة الكلية: حوالي 40 أسبوعاً من LMP (نحو 38 أسبوعاً من الإخصاب). من 37 إلى 42 أسبوعاً يُعدّ حملاً مكتمل المدة.',
+  info_pregnancy_trimesters_title: 'الفصول الثلاثة',
+  info_pregnancy_trimester_1_title: 'الأول (الأسابيع 1–12)',
+  info_pregnancy_trimester_1_body:
+    'تتشكل الأعضاء الرئيسية. تحدث معظم حالات الإجهاض في هذه المرحلة.',
+  info_pregnancy_trimester_2_title: 'الثاني (الأسابيع 13–26)',
+  info_pregnancy_trimester_2_body:
+    'ينمو الجنين بسرعة. تُحس الحركات الأولى عادة بين الأسبوع 16 و22.',
+  info_pregnancy_trimester_3_title: 'الثالث (الأسابيع 27–40)',
+  info_pregnancy_trimester_3_body:
+    'يكتسب الجنين الوزن ويستعد للولادة.',
+  info_pregnancy_signs:
+    'تتفاوت العلامات المبكرة كثيراً: انقطاع الدورة، حساسية الثدي، الغثيان، التعب، كثرة التبول. أكّدي بفحص بول أو دم، ثم حدّدي موعداً للمتابعة.',
 };
 
 export default ar;

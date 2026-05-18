@@ -6,6 +6,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { AppProvider, useApp } from './themes/ThemeContext';
 import HomeScreen from './screens/HomeScreen';
 import InsightsScreen from './screens/InsightsScreen';
+import InfoScreen from './screens/InfoScreen';
 import SettingsScreen from './screens/SettingsScreen';
 
 const Tab = createBottomTabNavigator();
@@ -77,6 +78,14 @@ function Nav() {
             options={{
               title: t('tab_insights'),
               tabBarIcon: ({ color }) => <TabIcon symbol="▲" color={color} />,
+            }}
+          />
+          <Tab.Screen
+            name="Info"
+            component={InfoScreen}
+            options={{
+              title: t('tab_info'),
+              tabBarIcon: ({ color }) => <TabIcon symbol="i" color={color} />,
             }}
           />
           <Tab.Screen

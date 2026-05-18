@@ -132,6 +132,108 @@ const es: Messages = {
   pregnancy_end_confirm_title: '¿Finalizar embarazo?',
   pregnancy_end_confirm_body:
     'Esto vuelve a la vista de ciclos. Tus ciclos registrados se conservan.',
+
+  tab_info: 'Info',
+  info_title: 'Información',
+  info_disclaimer:
+    'Esto es información general, no consejo médico. Para tu situación específica, consulta a un profesional sanitario.',
+
+  info_tab_cycle: 'Ciclo',
+  info_tab_colors: 'Colores',
+  info_tab_prevention: 'Prevención',
+  info_tab_pregnancy: 'Embarazo',
+
+  info_cycle_title: 'Cómo funciona el ciclo menstrual',
+  info_cycle_intro:
+    'El ciclo menstrual es el proceso mensual con el que el cuerpo se prepara para un posible embarazo. Se cuenta desde el día 1 de una regla hasta el día 1 de la siguiente.',
+  info_cycle_length:
+    'Duración media: 21 a 35 días. Es normal que haya cierta variación entre ciclos.',
+  info_cycle_phases_title: 'Las cuatro fases',
+  info_cycle_phase_menstruation_title: 'Menstruación (≈ días 1–5)',
+  info_cycle_phase_menstruation_body:
+    'El endometrio se desprende — es tu regla.',
+  info_cycle_phase_follicular_title: 'Fase folicular (≈ días 1–13)',
+  info_cycle_phase_follicular_body:
+    'Sube el estrógeno, crecen los folículos en el ovario y el endometrio empieza a reconstruirse.',
+  info_cycle_phase_ovulation_title: 'Ovulación (≈ día 14)',
+  info_cycle_phase_ovulation_body:
+    'Se libera un óvulo maduro. La ventana fértil son unos 5 días antes de la ovulación más el día mismo.',
+  info_cycle_phase_luteal_title: 'Fase lútea (≈ días 15–28)',
+  info_cycle_phase_luteal_body:
+    'Sube la progesterona. Si no hay embarazo, las hormonas bajan y empieza la siguiente regla.',
+  info_cycle_note:
+    'La duración del ciclo cambia con el estrés, el sueño, las enfermedades, los cambios de peso, las hormonas y muchos otros factores. Registrarlo te muestra tu propio patrón.',
+
+  info_colors_title: 'Colores de la regla y qué significan',
+  info_colors_intro:
+    'El color suele reflejar lo antigua que es la sangre: la nueva es más viva, la antigua más oscura. Aquí una guía rápida.',
+  info_color_bright_red: 'Rojo vivo',
+  info_color_bright_red_desc:
+    'Flujo fresco y normal. Común durante los días más abundantes.',
+  info_color_dark_red: 'Rojo oscuro',
+  info_color_dark_red_desc:
+    'Sangre algo más antigua — común al inicio o al final de la regla.',
+  info_color_brown: 'Marrón',
+  info_color_brown_desc:
+    'Sangre antigua, a menudo al final de la regla o como manchado.',
+  info_color_pink: 'Rosa',
+  info_color_pink_desc:
+    'Sangre ligera mezclada con flujo cervical. Puede ser sangrado inicial o manchado.',
+  info_color_orange: 'Naranja',
+  info_color_orange_desc:
+    'Sangre mezclada con flujo cervical. Suele ser normal, pero con olor inusual puede indicar infección — consulta a un profesional.',
+  info_color_grey: 'Gris',
+  info_color_grey_desc:
+    'Puede indicar infección o, raras veces, aborto. Consulta a un profesional.',
+  info_color_black: 'Negro',
+  info_color_black_desc:
+    'Sangre muy antigua. A menudo normal al inicio o final de la regla. Si persiste, consulta a un profesional.',
+
+  info_prevention_title: 'Prevención del embarazo',
+  info_prevention_intro:
+    'Ningún método es 100% eficaz salvo no tener sexo vaginal. Los porcentajes son tasas de fallo de uso típico al año — con qué frecuencia ocurre un embarazo en uso real.',
+  info_prevention_pill_title: 'Píldora, parche o anillo (~7%)',
+  info_prevention_pill_body:
+    'Anticoncepción hormonal diaria, semanal o mensual.',
+  info_prevention_iud_title: 'DIU, hormonal o de cobre (<1%)',
+  info_prevention_iud_body:
+    'De acción prolongada y reversible. Lo coloca un profesional, dura de 3 a 10 años.',
+  info_prevention_implant_title: 'Implante (<1%)',
+  info_prevention_implant_body:
+    'Una pequeña varilla bajo la piel del brazo. Dura unos 3 años.',
+  info_prevention_injection_title: 'Inyección (~4%)',
+  info_prevention_injection_body: 'Inyección hormonal cada 12 semanas.',
+  info_prevention_condom_title: 'Preservativo (~13%)',
+  info_prevention_condom_body:
+    'Externo o interno. También reducen el riesgo de infecciones de transmisión sexual.',
+  info_prevention_fertility_title: 'Métodos de conciencia de fertilidad (~12–24%)',
+  info_prevention_fertility_body:
+    'Seguimiento de ovulación, temperatura basal y flujo cervical. Requiere disciplina y se ve afectado por cambios del ciclo.',
+  info_prevention_ec_title: 'Anticoncepción de emergencia',
+  info_prevention_ec_body:
+    'Pastillas o DIU de cobre entre 72 y 120 horas después del sexo sin protección.',
+  info_prevention_note:
+    'Las apps de seguimiento del ciclo por sí solas no son anticonceptivo fiable. Habla con un profesional para elegir el método que te conviene.',
+
+  info_pregnancy_title: 'Cómo funciona el embarazo',
+  info_pregnancy_intro:
+    'El embarazo empieza cuando un espermatozoide fecunda un óvulo, normalmente en una trompa de Falopio. El óvulo fecundado se implanta en el útero unos 6 a 10 días después.',
+  info_pregnancy_lmp:
+    'El embarazo se cuenta oficialmente desde el primer día de la última menstruación (FUR), no desde la fecundación. La FUR es una fecha conocida; la fecundación suele ocurrir unas 2 semanas después.',
+  info_pregnancy_length:
+    'Duración total: unas 40 semanas desde la FUR (unas 38 desde la fecundación). 37 a 42 semanas se considera a término.',
+  info_pregnancy_trimesters_title: 'Los tres trimestres',
+  info_pregnancy_trimester_1_title: 'Primero (semanas 1–12)',
+  info_pregnancy_trimester_1_body:
+    'Se forman los órganos principales. La mayoría de los abortos espontáneos ocurren en esta fase.',
+  info_pregnancy_trimester_2_title: 'Segundo (semanas 13–26)',
+  info_pregnancy_trimester_2_body:
+    'El bebé crece rápido. Los primeros movimientos suelen sentirse entre la semana 16 y la 22.',
+  info_pregnancy_trimester_3_title: 'Tercero (semanas 27–40)',
+  info_pregnancy_trimester_3_body:
+    'El bebé gana peso y se prepara para el parto.',
+  info_pregnancy_signs:
+    'Los primeros signos varían mucho y pueden incluir ausencia de regla, sensibilidad en los pechos, náuseas, cansancio y orinar a menudo. Confirma con un test de orina o sangre y luego pide cita prenatal.',
 };
 
 export default es;
