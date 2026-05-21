@@ -1,7 +1,19 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import TrendChart from '../components/TrendChart';
-import { bleedingLengths, cycleLengths, stdDev } from '../storage/cycles';
+import {
+  addDays,
+  bleedingLengths,
+  cycleLengths,
+  diffDays,
+  daysUntilNextPeriod,
+  meanCycleLength,
+  parseDate,
+  predictedNextStart,
+  predictedOvulation,
+  stdDev,
+  todayStr,
+} from '../storage/cycles';
 import { useApp } from '../themes/ThemeContext';
 import NumberStepper from '../components/NumberStepper';
 
@@ -12,6 +24,17 @@ export default function InsightsScreen() {
   const bl = bleedingLengths(state.cycles);
   const meanCl = cl.length ? cl.reduce((a, b) => a + b, 0) / cl.length : null;
   const meanBl = bl.length ? bl.reduce((a, b) => a + b, 0) / bl.length : null;
+
+  // Predictions
+  const today = todayStr();
+  const nextPeriodDate = predictedNextStart(state.cycles, settings.averageWindow);
+  const nextOvulationDate = predictedOvulation(state.cycles, settings.averageWindow);
+  const daysUntilPeriod = daysUntilNextPeriod(state.cycles, settings.averageWindow, today);
+  const daysUntilOvulation = nextOvulationDate
+    ? diffDays(nextOvulationDate, today)
+    : null;
+  const fertileStart = nextOvulationDate ? addDays(nextOvulationDate, -5) : null;
+  const fertileEnd = nextOvulationDate;
 
   const updateSetting = async <K extends keyof typeof settings>(key: K, value: typeof settings[K]) => {
     await setState({ ...state, settings: { ...settings, [key]: value } });
@@ -51,6 +74,49 @@ export default function InsightsScreen() {
           max={24}
           onChange={(v) => updateSetting('averageWindow', v)}
         />
+      </View>
+
+      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('prediction_section')}</Text>
+        <Text style={[styles.help, { color: palette.textMuted }]}>
+          {state.cycles.length < 2 ? t('prediction_help_insufficient') : t('prediction_help')}
+        </Text>
+        {state.cycles.length >= 2 ? (
+          <>
+            <Text style={[styles.statRow, { color: palette.text }]}>
+              {t('prediction_next_period')}{' '}
+              <Text style={{ fontWeight: '700' }}>
+                {nextPeriodDate
+                  ? `${nextPeriodDate.split('-').slice(1).join('/')} (${daysUntilPeriod}d)`
+                  : t('none_dash')}
+              </Text>
+            </Text>
+            <Text style={[styles.statRow, { color: palette.text }]}>
+              {t('prediction_next_ovulation')}{' '}
+              <Text style={{ fontWeight: '700' }}>
+                {nextOvulationDate
+                  ? `${nextOvulationDate.split('-').slice(1).join('/')} (${daysUntilOvulation}d)`
+                  : t('none_dash')}
+              </Text>
+            </Text>
+            {fertileStart && fertileEnd && (
+              <Text style={[styles.statRow, { color: palette.text }]}>
+                {t('prediction_fertile_window')}{' '}
+                <Text style={{ fontWeight: '700' }}>
+                  {fertileStart.split('-').slice(1).join('/')} – {fertileEnd.split('-').slice(1).join('/')}
+                </Text>
+              </Text>
+            )}
+            <Text style={[styles.statRow, { color: palette.text }]}>
+              {t('prediction_cycle_length')}{' '}
+              <Text style={{ fontWeight: '700' }}>
+                {meanCl !== null ? meanCl.toFixed(1) : t('none_dash')}
+              </Text>
+            </Text>
+          </>
+        ) : (
+          <Text style={[styles.statRow, { color: palette.textMuted }]}>{t('prediction_insufficient')}</Text>
+        )}
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
