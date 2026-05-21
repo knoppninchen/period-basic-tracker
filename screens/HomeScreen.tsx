@@ -193,6 +193,23 @@ export default function HomeScreen() {
             }}
           />
         </View>
+
+        {/* Calendar legend */}
+        <View style={[styles.legend, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+          <View style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: palette.primary }]} />
+            <Text style={[styles.legendText, { color: palette.text }]}>Period</Text>
+            <View style={[styles.legendDot, { backgroundColor: palette.ovulation }]} />
+            <Text style={[styles.legendText, { color: palette.text }]}>Ovulation</Text>
+          </View>
+          <View style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: palette.fertile }]} />
+            <Text style={[styles.legendText, { color: palette.text }]}>Fertile window</Text>
+            <View style={[styles.legendDot, { borderWidth: 2, borderColor: palette.primary, backgroundColor: 'transparent' }]} />
+            <Text style={[styles.legendText, { color: palette.text }]}>Predicted</Text>
+          </View>
+        </View>
+
         <EventButtons palette={palette} t={t} onPress={setModalType} pregnant={pregnant} />
         {!pregnant && (
           <Pressable
@@ -254,6 +271,28 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     overflow: 'hidden',
+  },
+  legend: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    gap: 8,
+  },
+  legendRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  legendDot: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+  },
+  legendText: {
+    fontSize: 12,
+    fontWeight: '500',
+    flex: 1,
   },
   pregnancyBtn: {
     marginTop: 14,
