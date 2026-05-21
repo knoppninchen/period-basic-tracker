@@ -50,47 +50,8 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // Generate sample cycles for demo/screenshots
 function generateSampleCycles(): Cycle[] {
-  const today = new Date();
-  const cycles: Cycle[] = [];
-
-  // Cycle lengths that vary slightly (26-30 days)
-  const cycleLengths = [26, 28, 29, 27, 30, 28];
-
-  // Last cycle starts last week (7 days ago)
-  let currentDate = new Date(today);
-  currentDate.setDate(currentDate.getDate() - 7);
-
-  // Work backwards to find the start of the first cycle
-  let totalDays = 0;
-  for (let i = cycleLengths.length - 1; i > 0; i--) {
-    totalDays += cycleLengths[i];
-  }
-  currentDate.setDate(currentDate.getDate() - totalDays);
-
-  for (let i = 0; i < 6; i++) {
-    const cycleLength = cycleLengths[i];
-    const start = formatDate(currentDate);
-
-    const endDate = new Date(currentDate);
-    endDate.setDate(endDate.getDate() + 4);
-    const end = formatDate(endDate);
-
-    const ovDate = new Date(currentDate);
-    ovDate.setDate(ovDate.getDate() + 13);
-    const ov = formatDate(ovDate);
-
-    cycles.push({
-      id: `demo-${i + 1}`,
-      bleedingStart: start,
-      bleedingEnd: end,
-      ovulationDate: ov,
-    });
-
-    // Move to next cycle
-    currentDate.setDate(currentDate.getDate() + cycleLength);
-  }
-
-  return cycles;
+  // Return empty array for fresh app on first launch
+  return [];
 }
 
 export const DEFAULT_STATE: AppState = {
