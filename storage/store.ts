@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Cycle } from './cycles';
+import { Cycle, formatDate, todayStr } from './cycles';
 import type { Locale } from '../i18n';
 
 export type ThemeName = 'light-pink' | 'dark-blue';
@@ -48,8 +48,40 @@ export const DEFAULT_SETTINGS: Settings = {
   upcomingReminder: { enabled: false, leadDays: 2 },
 };
 
+// Generate sample cycles for demo/screenshots
+function generateSampleCycles(): Cycle[] {
+  const today = new Date();
+  const cycles: Cycle[] = [];
+  let currentStart = new Date(today);
+  currentStart.setMonth(currentStart.getMonth() - 3); // Start 3 months ago
+
+  const id = (n: number) => `demo-${n}`;
+
+  for (let i = 0; i < 6; i++) {
+    const start = formatDate(currentStart);
+    const endDate = new Date(currentStart);
+    endDate.setDate(endDate.getDate() + 5);
+    const end = formatDate(endDate);
+
+    const ovDate = new Date(currentStart);
+    ovDate.setDate(ovDate.getDate() + 14);
+    const ov = formatDate(ovDate);
+
+    cycles.push({
+      id: id(i),
+      bleedingStart: start,
+      bleedingEnd: end,
+      ovulationDate: ov,
+    });
+
+    currentStart.setDate(currentStart.getDate() + 28);
+  }
+
+  return cycles;
+}
+
 export const DEFAULT_STATE: AppState = {
-  cycles: [],
+  cycles: generateSampleCycles(),
   pregnancy: null,
   previousPregnancies: [],
   settings: DEFAULT_SETTINGS,
