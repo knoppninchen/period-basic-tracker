@@ -42,3 +42,5 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+# Android SDK (too large for Git)
+C:Androidcmdline-tools/
