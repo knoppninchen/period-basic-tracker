@@ -93,26 +93,58 @@ async function takeScreenshots() {
     });
     console.log('✓ Saved: 02-insights.png');
 
-    // Click Einstellungen tab
-    console.log('Clicking Einstellungen tab...');
-    const tabs = await page.$$('[role="tab"]');
-    if (tabs.length > 3) {
-      await tabs[3].click();
+    // Click Info tab
+    console.log('Clicking Info tab...');
+    const tabs2 = await page.$$('[role="tab"]');
+    if (tabs2.length > 2) {
+      await tabs2[2].click();
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
 
-    console.log('Taking screenshot 3: Settings screen...');
+    console.log('Taking screenshot 3: Info screen...');
     await page.screenshot({
-      path: path.join(SCREENSHOTS_DIR, '03-settings.png'),
+      path: path.join(SCREENSHOTS_DIR, '03-info.png'),
       fullPage: true
     });
-    console.log('✓ Saved: 03-settings.png');
+    console.log('✓ Saved: 03-info.png');
+
+    // Click Einstellungen/Settings tab
+    console.log('Clicking Settings tab...');
+    const tabs3 = await page.$$('[role="tab"]');
+    if (tabs3.length > 3) {
+      await tabs3[3].click();
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+
+    console.log('Taking screenshot 4: Settings screen...');
+    await page.screenshot({
+      path: path.join(SCREENSHOTS_DIR, '04-settings.png'),
+      fullPage: true
+    });
+    console.log('✓ Saved: 04-settings.png');
+
+    // Scroll down in Settings to show period reminder
+    console.log('Scrolling down in Settings to show reminder feature...');
+    await page.evaluate(() => {
+      const scrollableElement = document.querySelector('[role="main"]') || document.querySelector('.scrollView') || document.documentElement;
+      scrollableElement.scrollTop = scrollableElement.scrollHeight;
+    });
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    console.log('Taking screenshot 5: Settings with reminder scrolled down...');
+    await page.screenshot({
+      path: path.join(SCREENSHOTS_DIR, '05-settings-reminder.png'),
+      fullPage: true
+    });
+    console.log('✓ Saved: 05-settings-reminder.png');
 
     console.log('\n✅ All screenshots saved to screenshots/ folder!');
     console.log('\nFiles created:');
     console.log('  - 01-home.png');
     console.log('  - 02-insights.png');
-    console.log('  - 03-settings.png');
+    console.log('  - 03-info.png');
+    console.log('  - 04-settings.png');
+    console.log('  - 05-settings-reminder.png');
 
   } catch (error) {
     console.error('Error taking screenshots:', error.message);
