@@ -38,6 +38,21 @@ async function takeScreenshots() {
     // Wait for app to load
     await new Promise(resolve => setTimeout(resolve, 3000));
 
+    // Dismiss any welcome/info modals
+    try {
+      const dismissButtons = await page.$$('[role="button"]');
+      for (const btn of dismissButtons) {
+        const text = await page.evaluate(el => el.textContent, btn);
+        if (text.includes('Dismiss') || text.includes('Close') || text.includes('OK')) {
+          await btn.click();
+          await new Promise(resolve => setTimeout(resolve, 500));
+          break;
+        }
+      }
+    } catch (e) {
+      // Modal might not exist, that's fine
+    }
+
     console.log('Taking screenshot 1: Home screen...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '01-home.png'),
