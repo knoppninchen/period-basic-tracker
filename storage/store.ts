@@ -53,60 +53,35 @@ function generateSampleCycles(): Cycle[] {
   const today = new Date();
   const cycles: Cycle[] = [];
 
-  // Cycle 1: ~3 months ago
-  let date1 = new Date(today);
-  date1.setMonth(date1.getMonth() - 3);
-  date1.setDate(1);
-  const start1 = formatDate(date1);
-  const end1Date = new Date(date1);
-  end1Date.setDate(end1Date.getDate() + 4);
-  const end1 = formatDate(end1Date);
-  const ov1Date = new Date(date1);
-  ov1Date.setDate(ov1Date.getDate() + 13);
-  const ov1 = formatDate(ov1Date);
+  // Cycle lengths that vary slightly (26-30 days)
+  const cycleLengths = [26, 28, 29, 27, 30, 28];
 
-  cycles.push({
-    id: 'demo-1',
-    bleedingStart: start1,
-    bleedingEnd: end1,
-    ovulationDate: ov1,
-  });
+  let currentDate = new Date(today);
+  currentDate.setMonth(currentDate.getMonth() - 6);
+  currentDate.setDate(1);
 
-  // Cycle 2: ~1 month ago
-  let date2 = new Date(date1);
-  date2.setDate(date2.getDate() + 28);
-  const start2 = formatDate(date2);
-  const end2Date = new Date(date2);
-  end2Date.setDate(end2Date.getDate() + 4);
-  const end2 = formatDate(end2Date);
-  const ov2Date = new Date(date2);
-  ov2Date.setDate(ov2Date.getDate() + 13);
-  const ov2 = formatDate(ov2Date);
+  for (let i = 0; i < 6; i++) {
+    const cycleLength = cycleLengths[i];
+    const start = formatDate(currentDate);
 
-  cycles.push({
-    id: 'demo-2',
-    bleedingStart: start2,
-    bleedingEnd: end2,
-    ovulationDate: ov2,
-  });
+    const endDate = new Date(currentDate);
+    endDate.setDate(endDate.getDate() + 4);
+    const end = formatDate(endDate);
 
-  // Cycle 3: Current month (just started)
-  let date3 = new Date(date2);
-  date3.setDate(date3.getDate() + 28);
-  const start3 = formatDate(date3);
-  const end3Date = new Date(date3);
-  end3Date.setDate(end3Date.getDate() + 4);
-  const end3 = formatDate(end3Date);
-  const ov3Date = new Date(date3);
-  ov3Date.setDate(ov3Date.getDate() + 13);
-  const ov3 = formatDate(ov3Date);
+    const ovDate = new Date(currentDate);
+    ovDate.setDate(ovDate.getDate() + 13);
+    const ov = formatDate(ovDate);
 
-  cycles.push({
-    id: 'demo-3',
-    bleedingStart: start3,
-    bleedingEnd: end3,
-    ovulationDate: ov3,
-  });
+    cycles.push({
+      id: `demo-${i + 1}`,
+      bleedingStart: start,
+      bleedingEnd: end,
+      ovulationDate: ov,
+    });
+
+    // Move to next cycle
+    currentDate.setDate(currentDate.getDate() + cycleLength);
+  }
 
   return cycles;
 }

@@ -180,16 +180,7 @@ export default function HomeScreen() {
             onEnd={endPregnancy}
           />
         ) : (
-          <>
-            <NextPeriodCard days={daysUntil} palette={palette} t={t} />
-            <PredictionCard
-              nextOvulation={nextOvulation}
-              cycleLength={cycleLength}
-              today={today}
-              palette={palette}
-              t={t}
-            />
-          </>
+          <NextPeriodCard days={daysUntil} palette={palette} t={t} />
         )}
         <View style={[styles.calendarWrap, { borderColor: palette.border, backgroundColor: palette.surface }]}>
           <Calendar
