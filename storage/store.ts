@@ -56,9 +56,16 @@ function generateSampleCycles(): Cycle[] {
   // Cycle lengths that vary slightly (26-30 days)
   const cycleLengths = [26, 28, 29, 27, 30, 28];
 
+  // Last cycle starts last week (7 days ago)
   let currentDate = new Date(today);
-  currentDate.setMonth(currentDate.getMonth() - 6);
-  currentDate.setDate(1);
+  currentDate.setDate(currentDate.getDate() - 7);
+
+  // Work backwards to find the start of the first cycle
+  let totalDays = 0;
+  for (let i = cycleLengths.length - 1; i > 0; i--) {
+    totalDays += cycleLengths[i];
+  }
+  currentDate.setDate(currentDate.getDate() - totalDays);
 
   for (let i = 0; i < 6; i++) {
     const cycleLength = cycleLengths[i];

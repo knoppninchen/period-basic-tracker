@@ -77,49 +77,6 @@ export default function InsightsScreen() {
       </View>
 
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>{t('prediction_section')}</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>
-          {state.cycles.length < 2 ? t('prediction_help_insufficient') : t('prediction_help')}
-        </Text>
-        {state.cycles.length >= 2 ? (
-          <>
-            <Text style={[styles.statRow, { color: palette.text }]}>
-              {t('prediction_next_period')}{' '}
-              <Text style={{ fontWeight: '700' }}>
-                {nextPeriodDate
-                  ? `${nextPeriodDate.split('-').slice(1).join('/')} (${daysUntilPeriod}d)`
-                  : t('none_dash')}
-              </Text>
-            </Text>
-            <Text style={[styles.statRow, { color: palette.text }]}>
-              {t('prediction_next_ovulation')}{' '}
-              <Text style={{ fontWeight: '700' }}>
-                {nextOvulationDate
-                  ? `${nextOvulationDate.split('-').slice(1).join('/')} (${daysUntilOvulation}d)`
-                  : t('none_dash')}
-              </Text>
-            </Text>
-            {fertileStart && fertileEnd && (
-              <Text style={[styles.statRow, { color: palette.text }]}>
-                {t('prediction_fertile_window')}{' '}
-                <Text style={{ fontWeight: '700' }}>
-                  {fertileStart.split('-').slice(1).join('/')} – {fertileEnd.split('-').slice(1).join('/')}
-                </Text>
-              </Text>
-            )}
-            <Text style={[styles.statRow, { color: palette.text }]}>
-              {t('prediction_cycle_length')}{' '}
-              <Text style={{ fontWeight: '700' }}>
-                {meanCl !== null ? meanCl.toFixed(1) : t('none_dash')}
-              </Text>
-            </Text>
-          </>
-        ) : (
-          <Text style={[styles.statRow, { color: palette.textMuted }]}>{t('prediction_insufficient')}</Text>
-        )}
-      </View>
-
-      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
         <Text style={[styles.h2, { color: palette.text }]}>{t('stats_section')}</Text>
         <Text style={[styles.statRow, { color: palette.text }]}>
           {t('cycles_logged')} <Text style={{ fontWeight: '700' }}>{state.cycles.length}</Text>
