@@ -35,43 +35,23 @@ async function takeScreenshots() {
       timeout: 30000
     });
 
-    // Reset app state to show welcome modal
-    console.log('Resetting app state to show welcome modal...');
+    // Clear localStorage and reload to generate fresh sample data
+    console.log('Clearing localStorage to generate fresh sample data...');
     await page.evaluate(() => {
-      const state = JSON.parse(localStorage.getItem('app.state.v1') || '{}');
-      state.settings = state.settings || {};
-      state.settings.welcomeShown = false;
-      localStorage.setItem('app.state.v1', JSON.stringify(state));
+      localStorage.clear();
     });
 
-    // Reload to see the welcome modal
+    // Reload to generate fresh sample data with cycles
     await page.reload({ waitUntil: 'networkidle2' });
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Wait for app to load
     await new Promise(resolve => setTimeout(resolve, 3000));
 
-    // Click "Weiter" button to dismiss welcome modal
-    try {
-      console.log('Looking for Weiter button...');
-      const buttons = await page.$$('[role="button"]');
-      for (const btn of buttons) {
-        const text = await page.evaluate(el => el.textContent, btn);
-        if (text.trim().includes('Weiter')) {
-          console.log('Found Weiter button, clicking...');
-          await btn.click();
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          break;
-        }
-      }
-    } catch (e) {
-      console.log('No Weiter button found or error:', e.message);
-    }
+    // Wait for app to fully load with sample data
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
     console.log('Taking screenshot 1: Home screen...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '01-home.png'),
-      fullPage: true
+      fullPage: false
     });
     console.log('✓ Saved: 01-home.png');
 
@@ -89,7 +69,7 @@ async function takeScreenshots() {
     console.log('Taking screenshot 2: Insights screen...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '02-insights.png'),
-      fullPage: true
+      fullPage: false
     });
     console.log('✓ Saved: 02-insights.png');
 
@@ -104,7 +84,7 @@ async function takeScreenshots() {
     console.log('Taking screenshot 3: Info screen...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '03-info.png'),
-      fullPage: true
+      fullPage: false
     });
     console.log('✓ Saved: 03-info.png');
 
@@ -116,25 +96,35 @@ async function takeScreenshots() {
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
 
-    console.log('Taking screenshot 4: Settings screen...');
+    console.log('Taking screenshot 4: Settings screen (top)...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '04-settings.png'),
-      fullPage: true
+      fullPage: false
     });
     console.log('✓ Saved: 04-settings.png');
 
     // Scroll down in Settings to show period reminder
     console.log('Scrolling down in Settings to show reminder feature...');
+    // Move mouse to center of page and scroll down
+    await page.mouse.move(187, 400); // Center of 375px width viewport
+    await page.mouse.wheel({ deltaY: 800 }); // Scroll down
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    // Also try setting scroll on the scrollable container
     await page.evaluate(() => {
-      const scrollableElement = document.querySelector('[role="main"]') || document.querySelector('.scrollView') || document.documentElement;
-      scrollableElement.scrollTop = scrollableElement.scrollHeight;
+      const scrollableContainers = document.querySelectorAll('[style*="overflow"]');
+      for (const container of scrollableContainers) {
+        if (container.scrollHeight > container.clientHeight) {
+          container.scrollTop += 500;
+        }
+      }
     });
     await new Promise(resolve => setTimeout(resolve, 500));
 
     console.log('Taking screenshot 5: Settings with reminder scrolled down...');
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, '05-settings-reminder.png'),
-      fullPage: true
+      fullPage: false
     });
     console.log('✓ Saved: 05-settings-reminder.png');
 
