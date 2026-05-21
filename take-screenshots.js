@@ -35,22 +35,37 @@ async function takeScreenshots() {
       timeout: 30000
     });
 
+    // Reset app state to show welcome modal
+    console.log('Resetting app state to show welcome modal...');
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('app.state.v1') || '{}');
+      state.settings = state.settings || {};
+      state.settings.welcomeShown = false;
+      localStorage.setItem('app.state.v1', JSON.stringify(state));
+    });
+
+    // Reload to see the welcome modal
+    await page.reload({ waitUntil: 'networkidle2' });
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
     // Wait for app to load
     await new Promise(resolve => setTimeout(resolve, 3000));
 
-    // Dismiss any welcome/info modals
+    // Click "Weiter" button to dismiss welcome modal
     try {
-      const dismissButtons = await page.$$('[role="button"]');
-      for (const btn of dismissButtons) {
+      console.log('Looking for Weiter button...');
+      const buttons = await page.$$('[role="button"]');
+      for (const btn of buttons) {
         const text = await page.evaluate(el => el.textContent, btn);
-        if (text.includes('Dismiss') || text.includes('Close') || text.includes('OK')) {
+        if (text.trim().includes('Weiter')) {
+          console.log('Found Weiter button, clicking...');
           await btn.click();
-          await new Promise(resolve => setTimeout(resolve, 500));
+          await new Promise(resolve => setTimeout(resolve, 1000));
           break;
         }
       }
     } catch (e) {
-      // Modal might not exist, that's fine
+      console.log('No Weiter button found or error:', e.message);
     }
 
     console.log('Taking screenshot 1: Home screen...');
