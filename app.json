@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "platforms": ["android"],
-    "privacy": "https://knoppninchen.github.io/free/privacy.md",
+    "privacy": "https://knoppninchen.github.io/free-period-app/privacy.md",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
