@@ -44,14 +44,14 @@ export default function NextPeriodCard({ days, palette, t }: Props) {
 const styles = StyleSheet.create({
   card: {
     borderRadius: 24,
-    padding: 24,
+    padding: 12,
     marginBottom: 16,
     alignItems: 'center',
   },
   big: {
-    fontSize: 56,
+    fontSize: 44,
     fontWeight: '800',
-    lineHeight: 64,
+    lineHeight: 52,
   },
   label: {
     fontSize: 14,
