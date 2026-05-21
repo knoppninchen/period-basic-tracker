@@ -1,12 +1,15 @@
 {
   "expo": {
-    "name": "Period",
+    "name": "free basic period tracker: no ads",
     "slug": "period-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "period",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "platforms": ["android"],
+    "privacy": "https://knoppninchen.com/privacy",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,6 +17,12 @@
     },
     "android": {
       "package": "com.knoppninchen.period",
+      "versionCode": 1,
+      "minSdkVersion": 26,
+      "targetSdkVersion": 34,
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#E91E63"
