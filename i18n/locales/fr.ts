@@ -147,16 +147,16 @@ const fr: Messages = {
   delete_ovulation: "Supprimer l'ovulation",
   delete_confirm: "Supprimer",
 
-  welcome_title: 'Bienvenue dans Règles',
+  welcome_title: "Bienvenue dans Règles",
   welcome_body:
-    'Règles est gratuit et sans pub parce que le suivi de cycle de base devrait faire partie des soins de santé de base.\n\nSi l'app te convient, une note sur l'app store l'aide à continuer — ça prend 30 secondes.',
-  welcome_rate_btn: 'Noter sur l'app store',
-  welcome_skip_btn: 'Continuer',
+    "Règles est gratuit et sans pub parce que le suivi de cycle de base devrait faire partie des soins de santé de base.\n\nSi l'app te convient, une note sur l'app store l'aide à continuer — ça prend 30 secondes.",
+  welcome_rate_btn: "Noter sur l'app store",
+  welcome_skip_btn: "Continuer",
 
-  tab_info: 'Info',
-  info_title: 'Information',
+  tab_info: "Info",
+  info_title: "Information",
   info_disclaimer:
-    'Ce sont des informations générales, pas un avis médical. Pour ta situation, parles-en à un·e professionnel·le de santé.',
+    "Ce sont des informations générales, pas un avis médical. Pour ta situation, parles-en à un·e professionnel·le de santé.",
 
   info_tab_cycle: 'Cycle',
   info_tab_colors: 'Couleurs',
