@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Calendar } from 'react-native-calendars';
 import DeleteEventModal from '../components/DeleteEventModal';
 import EventButtons, { EventType } from '../components/EventButtons';
@@ -10,7 +8,6 @@ import NextPeriodCard from '../components/NextPeriodCard';
 import PregnancyCard from '../components/PregnancyCard';
 import RegisterPregnancyModal from '../components/RegisterPregnancyModal';
 import WelcomeModal from '../components/WelcomeModal';
-import InfoModal from '../components/InfoModal';
 import { buildMarkings } from '../components/calendarMarkings';
 import {
   Cycle,
@@ -31,28 +28,11 @@ import { useApp } from '../themes/ThemeContext';
 import { rescheduleUpcomingReminder } from '../notifications/scheduler';
 import { refreshAllWidgets } from '../widget/refreshWidget';
 
-export default function HomeScreen({ navigation }: NativeStackScreenProps<any>) {
+export default function HomeScreen() {
   const { state, setState, palette, t, locale } = useApp();
   const [modalType, setModalType] = useState<EventType | null>(null);
   const [pregnancyModalOpen, setPregnancyModalOpen] = useState(false);
   const [deleteInfo, setDeleteInfo] = useState<{ date: string; info: DayEventInfo } | null>(null);
-  const [infoModalOpen, setInfoModalOpen] = useState(false);
-
-  // Set header options with info button
-  useFocusEffect(
-    React.useCallback(() => {
-      navigation.setOptions({
-        headerRight: () => (
-          <Pressable
-            onPress={() => setInfoModalOpen(true)}
-            style={({ pressed }) => [styles.headerBtn, { opacity: pressed ? 0.6 : 1 }]}
-          >
-            <Text style={[styles.headerBtnText, { color: palette.primary }]}>i</Text>
-          </Pressable>
-        ),
-      });
-    }, [navigation, palette]),
-  );
 
   const today = todayStr();
   const pregnant = state.pregnancy !== null;
@@ -261,12 +241,6 @@ export default function HomeScreen({ navigation }: NativeStackScreenProps<any>) 
         t={t}
         onDismiss={dismissWelcome}
       />
-      <InfoModal
-        visible={infoModalOpen}
-        palette={palette}
-        t={t}
-        onClose={() => setInfoModalOpen(false)}
-      />
     </View>
   );
 }
@@ -290,14 +264,6 @@ const styles = StyleSheet.create({
   },
   pregnancyBtnText: {
     fontSize: 14,
-    fontWeight: '700',
-  },
-  headerBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-  },
-  headerBtnText: {
-    fontSize: 20,
     fontWeight: '700',
   },
 });

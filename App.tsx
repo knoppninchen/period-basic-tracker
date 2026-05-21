@@ -1,40 +1,18 @@
 import { NavigationContainer, DefaultTheme, DarkTheme, Theme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Platform, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from './themes/ThemeContext';
 import HomeScreen from './screens/HomeScreen';
 import InsightsScreen from './screens/InsightsScreen';
+import InfoScreen from './screens/InfoScreen';
 import SettingsScreen from './screens/SettingsScreen';
 
 const Tab = createBottomTabNavigator();
-const Stack = createNativeStackNavigator();
 
 function TabIcon({ symbol, color }: { symbol: string; color: string }) {
   return <Text style={{ fontSize: 18, color }}>{symbol}</Text>;
-}
-
-function HomeStack({ palette, t }: { palette: any; t: any }) {
-  return (
-    <Stack.Navigator
-      screenOptions={{
-        headerStyle: { backgroundColor: palette.surface },
-        headerTitleStyle: { color: palette.text, fontWeight: '700' },
-        headerTintColor: palette.text,
-        headerShadowVisible: false,
-      }}
-    >
-      <Stack.Screen
-        name="HomeMain"
-        component={HomeScreen}
-        options={{
-          title: t('tab_home'),
-        }}
-      />
-    </Stack.Navigator>
-  );
 }
 
 function Nav() {
@@ -72,7 +50,8 @@ function Nav() {
       <NavigationContainer theme={navTheme}>
         <Tab.Navigator
           screenOptions={{
-            headerShown: false,
+            headerStyle: { backgroundColor: palette.surface },
+            headerTitleStyle: { color: palette.text, fontWeight: '700' },
             tabBarStyle: {
               backgroundColor: palette.surface,
               borderTopColor: palette.border,
@@ -86,22 +65,27 @@ function Nav() {
           }}
         >
           <Tab.Screen
-            name="HomeTab"
+            name="Home"
+            component={HomeScreen}
             options={{
               title: t('tab_home'),
               tabBarIcon: ({ color }) => <TabIcon symbol="●" color={color} />,
             }}
-          >
-            {() => <HomeStack palette={palette} t={t} />}
-          </Tab.Screen>
+          />
           <Tab.Screen
             name="Insights"
             component={InsightsScreen}
             options={{
               title: t('tab_insights'),
               tabBarIcon: ({ color }) => <TabIcon symbol="▲" color={color} />,
-              headerStyle: { backgroundColor: palette.surface },
-              headerTitleStyle: { color: palette.text, fontWeight: '700' },
+            }}
+          />
+          <Tab.Screen
+            name="Info"
+            component={InfoScreen}
+            options={{
+              title: t('tab_info'),
+              tabBarIcon: ({ color }) => <TabIcon symbol="i" color={color} />,
             }}
           />
           <Tab.Screen
@@ -110,8 +94,6 @@ function Nav() {
             options={{
               title: t('tab_settings'),
               tabBarIcon: ({ color }) => <TabIcon symbol="◧" color={color} />,
-              headerStyle: { backgroundColor: palette.surface },
-              headerTitleStyle: { color: palette.text, fontWeight: '700' },
             }}
           />
         </Tab.Navigator>
