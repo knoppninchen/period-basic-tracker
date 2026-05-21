@@ -252,12 +252,13 @@ export default function HomeScreen() {
           onCancel={() => setDeleteInfo(null)}
         />
       )}
-      <WelcomeModal
+      {/* Commented out for screenshots - showing rating popup during review */}
+      {/* <WelcomeModal
         visible={showWelcome}
         palette={palette}
         t={t}
         onDismiss={dismissWelcome}
-      />
+      /> */}
     </View>
   );
 }

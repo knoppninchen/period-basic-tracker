@@ -42,8 +42,8 @@ export const DEFAULT_SETTINGS: Settings = {
   averageWindow: 6,
   defaultCycleLength: 28,
   defaultBleedingLength: 5,
-  locale: null,
-  welcomeShown: false,
+  locale: 'en',
+  welcomeShown: true,
   email: { enabled: false, frequency: 'monthly', recipient: null },
   upcomingReminder: { enabled: false, leadDays: 2 },
 };

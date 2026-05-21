@@ -13,7 +13,7 @@
 
 ## What's Ready
 
-✅ **Privacy Policy** - Hosted on GitHub Pages at https://knoppninchen.github.io/free/privacy.md  
+✅ **Privacy Policy** - Hosted at https://raw.githubusercontent.com/knoppninchen/app-policies/main/free-period-app-privacy.md  
 ✅ **App Icon** - 1024×1024 rounded square (pink #E91E63)  
 ✅ **Adaptive Icon** - Foreground and background configured  
 ✅ **Feature Graphic** - 1024×500 PNG for Play Store listing  
@@ -214,7 +214,7 @@ In Play Console → App Content → Content Rating:
 - `assets/feature-graphic.png` - Feature graphic for store listing
 - `convert-svg.js` - Script to convert SVG to PNG
 - `PLAY_STORE_GUIDE.md` - This file
-- Privacy Policy: https://knoppninchen.github.io/free/privacy.md
+- Privacy Policy: https://raw.githubusercontent.com/knoppninchen/app-policies/main/free-period-app-privacy.md
 
 ## Troubleshooting
 
