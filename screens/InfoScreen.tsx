@@ -29,6 +29,14 @@ export default function InfoScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: palette.background }}>
+      {/* Disclaimer at top-right */}
+      <View style={[styles.disclaimerBox, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+        <Text style={[styles.disclaimerText, { color: palette.textMuted }]}>
+          {t('info_disclaimer')}
+        </Text>
+      </View>
+
+      {/* Tabs */}
       <View style={[styles.tabsBar, { borderBottomColor: palette.border, backgroundColor: palette.surface }]}>
         <ScrollView
           horizontal
@@ -61,9 +69,6 @@ export default function InfoScreen() {
               </Pressable>
             );
           })}
-          <Text style={[styles.disclaimerInline, { color: palette.textMuted }]}>
-            {t('info_disclaimer')}
-          </Text>
         </ScrollView>
       </View>
 
@@ -203,6 +208,18 @@ function PregnancySection({ palette, t }: { palette: Palette; t: T }) {
 }
 
 const styles = StyleSheet.create({
+  disclaimerBox: {
+    borderBottomWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    alignItems: 'flex-start',
+  },
+  disclaimerText: {
+    fontSize: 13,
+    fontStyle: 'italic',
+    lineHeight: 18,
+    textAlign: 'left',
+  },
   tabsBar: {
     borderBottomWidth: 1,
   },
@@ -278,13 +295,5 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
     borderWidth: 1,
-  },
-  disclaimerInline: {
-    fontSize: 11,
-    fontStyle: 'italic',
-    alignSelf: 'center',
-    paddingHorizontal: 12,
-    flexShrink: 1,
-    maxWidth: 240,
   },
 });
