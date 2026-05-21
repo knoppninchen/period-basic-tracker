@@ -16,6 +16,9 @@ const fr: Messages = {
   next_period_days_label_one: 'jour avant les prochaines règles',
   next_period_days_label_other: 'jours avant les prochaines règles',
 
+  prediction_ovulation_days: "Jours avant l'ovulation",
+  prediction_fertile_window: 'Fenêtre fertile',
+
   btn_start_bleeding: 'Début\nrègles',
   btn_end_bleeding: 'Fin\nrègles',
   btn_ovulation: 'Ovulation',

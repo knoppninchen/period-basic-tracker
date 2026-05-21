@@ -16,6 +16,9 @@ const ru: Messages = {
   next_period_days_label_one: 'день до следующих месячных',
   next_period_days_label_other: 'дней до следующих месячных',
 
+  prediction_ovulation_days: 'Дней до овуляции',
+  prediction_fertile_window: 'Фертильное окно',
+
   btn_start_bleeding: 'Начало\nкровотечения',
   btn_end_bleeding: 'Конец\nкровотечения',
   btn_ovulation: 'Овуляция',

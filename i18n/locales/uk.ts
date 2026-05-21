@@ -16,6 +16,9 @@ const uk: Messages = {
   next_period_days_label_one: 'день до наступних місячних',
   next_period_days_label_other: 'днів до наступних місячних',
 
+  prediction_ovulation_days: 'Днів до овуляції',
+  prediction_fertile_window: 'Фертильне вікно',
+
   btn_start_bleeding: 'Початок\nкровотечі',
   btn_end_bleeding: 'Кінець\nкровотечі',
   btn_ovulation: 'Овуляція',

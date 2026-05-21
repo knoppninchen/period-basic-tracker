@@ -16,6 +16,9 @@ const ar: Messages = {
   next_period_days_label_one: 'يوم حتى الدورة القادمة',
   next_period_days_label_other: 'أيام حتى الدورة القادمة',
 
+  prediction_ovulation_days: 'أيام حتى الإباضة',
+  prediction_fertile_window: 'فترة الخصوبة',
+
   btn_start_bleeding: 'بداية\nالنزيف',
   btn_end_bleeding: 'نهاية\nالنزيف',
   btn_ovulation: 'الإباضة',

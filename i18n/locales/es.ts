@@ -16,6 +16,9 @@ const es: Messages = {
   next_period_days_label_one: 'día hasta el próximo periodo',
   next_period_days_label_other: 'días hasta el próximo periodo',
 
+  prediction_ovulation_days: 'Días hasta la ovulación',
+  prediction_fertile_window: 'Ventana fértil',
+
   btn_start_bleeding: 'Inicio\nsangrado',
   btn_end_bleeding: 'Fin\nsangrado',
   btn_ovulation: 'Ovulación',

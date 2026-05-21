@@ -14,6 +14,9 @@ const en = {
   next_period_days_label_one: 'day until next period',
   next_period_days_label_other: 'days until next period',
 
+  prediction_ovulation_days: 'Days to ovulation',
+  prediction_fertile_window: 'Fertile window',
+
   btn_start_bleeding: 'Start\nbleeding',
   btn_end_bleeding: 'End\nbleeding',
   btn_ovulation: 'Ovulation',

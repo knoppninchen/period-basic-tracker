@@ -6,6 +6,7 @@ import EventButtons, { EventType } from '../components/EventButtons';
 import LogEventModal from '../components/LogEventModal';
 import NextPeriodCard from '../components/NextPeriodCard';
 import PregnancyCard from '../components/PregnancyCard';
+import PredictionCard from '../components/PredictionCard';
 import RegisterPregnancyModal from '../components/RegisterPregnancyModal';
 import WelcomeModal from '../components/WelcomeModal';
 import { buildMarkings } from '../components/calendarMarkings';
@@ -19,8 +20,10 @@ import {
   findCycleForOvulation,
   getDayEvents,
   lastBleedingStart,
+  meanCycleLength,
   newId,
   pregnancyWeekAndDay,
+  predictedOvulation,
   sortedCycles,
   todayStr,
 } from '../storage/cycles';
@@ -41,6 +44,8 @@ export default function HomeScreen() {
     [state.cycles, state.settings, palette, today, pregnant],
   );
   const daysUntil = daysUntilNextPeriod(state.cycles, state.settings.averageWindow, today);
+  const nextOvulation = predictedOvulation(state.cycles, state.settings.averageWindow);
+  const cycleLength = meanCycleLength(state.cycles, state.settings.averageWindow);
   const pregnancyProgress = state.pregnancy
     ? pregnancyWeekAndDay(state.pregnancy.startDate, today)
     : null;
@@ -175,7 +180,16 @@ export default function HomeScreen() {
             onEnd={endPregnancy}
           />
         ) : (
-          <NextPeriodCard days={daysUntil} palette={palette} t={t} />
+          <>
+            <NextPeriodCard days={daysUntil} palette={palette} t={t} />
+            <PredictionCard
+              nextOvulation={nextOvulation}
+              cycleLength={cycleLength}
+              today={today}
+              palette={palette}
+              t={t}
+            />
+          </>
         )}
         <View style={[styles.calendarWrap, { borderColor: palette.border, backgroundColor: palette.surface }]}>
           <Calendar
