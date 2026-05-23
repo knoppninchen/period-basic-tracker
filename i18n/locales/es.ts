@@ -123,6 +123,11 @@ const es: Messages = {
   privacy_footer:
     'Todos los datos se guardan solo en este dispositivo. Sin backend, sin analítica, sin rastreo.',
 
+  legal_section: 'Legal',
+  privacy_policy_link: 'Política de privacidad',
+  impressum_title: 'Aviso legal',
+  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nContacto: knoppninchen@gmail.com',
+
   pregnancy_register_btn: 'Estoy embarazada',
   pregnancy_end_btn: 'Finalizar embarazo',
   pregnancy_card_big: '{n}',

@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import {
   Alert,
+  Linking,
+  Modal,
   Platform,
   Pressable,
+  SafeAreaView,
   ScrollView,
   StyleSheet,
   Switch,
@@ -31,6 +34,7 @@ export default function SettingsScreen() {
   const { settings } = state;
   const [recipient, setRecipient] = useState(settings.email.recipient ?? '');
   const [busy, setBusy] = useState<string | null>(null);
+  const [showImpressum, setShowImpressum] = useState(false);
 
   async function patchSettings(patch: Partial<typeof settings>) {
     await setState({ ...state, settings: { ...settings, ...patch } });
@@ -450,6 +454,52 @@ export default function SettingsScreen() {
         </View>
       </View>
 
+      <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
+        <Text style={[styles.h2, { color: palette.text }]}>{t('legal_section')}</Text>
+        <Pressable
+          onPress={() =>
+            Linking.openURL(
+              'https://github.com/knoppninchen/app-policies/blob/main/free-period-app-privacy.md',
+            )
+          }
+          style={({ pressed }) => [styles.linkRow, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[styles.linkText, { color: palette.primary }]}>{t('privacy_policy_link')}</Text>
+          <Text style={[styles.linkChevron, { color: palette.primary }]}>›</Text>
+        </Pressable>
+        <View style={[styles.divider, { backgroundColor: palette.border }]} />
+        <Pressable
+          onPress={() => setShowImpressum(true)}
+          style={({ pressed }) => [styles.linkRow, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[styles.linkText, { color: palette.primary }]}>{t('impressum_title')}</Text>
+          <Text style={[styles.linkChevron, { color: palette.primary }]}>›</Text>
+        </Pressable>
+      </View>
+
+      <Modal
+        visible={showImpressum}
+        animationType="slide"
+        transparent={false}
+        onRequestClose={() => setShowImpressum(false)}
+      >
+        <SafeAreaView style={{ flex: 1, backgroundColor: palette.background }}>
+          <View style={[styles.modalHeader, { borderBottomColor: palette.border }]}>
+            <Text style={[styles.modalTitle, { color: palette.text }]}>{t('impressum_title')}</Text>
+            <Pressable
+              onPress={() => setShowImpressum(false)}
+              style={({ pressed }) => [styles.modalClose, { opacity: pressed ? 0.6 : 1 }]}
+              hitSlop={12}
+            >
+              <Text style={[styles.modalCloseText, { color: palette.primary }]}>✕</Text>
+            </Pressable>
+          </View>
+          <ScrollView contentContainerStyle={styles.modalBody}>
+            <Text style={[styles.impressumBody, { color: palette.text }]}>{t('impressum_body')}</Text>
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+
       <Text style={[styles.footnote, { color: palette.textMuted }]}>{t('privacy_footer')}</Text>
       <View style={{ height: 24 }} />
     </ScrollView>
@@ -502,4 +552,26 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 8,
   },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+  },
+  linkText: { fontSize: 15, fontWeight: '600' },
+  linkChevron: { fontSize: 20, fontWeight: '300' },
+  divider: { height: 1, marginVertical: 10 },
+  impressumBody: { fontSize: 15, lineHeight: 24 },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+  },
+  modalTitle: { fontSize: 20, fontWeight: '700' },
+  modalClose: { padding: 4 },
+  modalCloseText: { fontSize: 20, fontWeight: '600' },
+  modalBody: { padding: 24 },
 });

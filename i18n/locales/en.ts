@@ -120,6 +120,11 @@ const en = {
   privacy_footer:
     'All data is stored on this device only. No backend, no analytics, no tracking.',
 
+  legal_section: 'Legal',
+  privacy_policy_link: 'Privacy Policy',
+  impressum_title: 'Impressum',
+  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nContact: knoppninchen@gmail.com',
+
   pregnancy_register_btn: 'I’m pregnant',
   pregnancy_end_btn: 'End pregnancy',
   pregnancy_card_big: '{n}',

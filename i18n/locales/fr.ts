@@ -8,7 +8,7 @@ const fr: Messages = {
   tab_settings: 'Réglages',
 
   next_period_card_empty: 'Enregistre 2 cycles pour voir la prévision',
-  next_period_today: 'aujourd’hui',
+  next_period_today: "aujourd'hui",
   next_period_today_label: 'Prochaines règles prévues',
   next_period_overdue: '{n}j',
   next_period_overdue_label: 'de retard',
@@ -26,7 +26,7 @@ const fr: Messages = {
   modal_title_start: 'Début des règles',
   modal_title_end: 'Fin des règles',
   modal_title_ovulation: 'Ovulation',
-  modal_subtitle: 'Aujourd’hui par défaut. Touche un jour précédent pour antidater.',
+  modal_subtitle: "Aujourd'hui par défaut. Touche un jour précédent pour antidater.",
   modal_picked: 'Choisi : {date}',
   modal_cancel: 'Annuler',
   modal_save: 'Enregistrer',
@@ -58,35 +58,35 @@ const fr: Messages = {
 
   settings_title: 'Réglages',
 
-  widget_section: 'Widget de l’écran d’accueil',
+  widget_section: "Widget de l'écran d'accueil",
   widget_section_help:
-    'Deux tailles : une tuile moyenne et un compte à rebours 1×1 jusqu’aux prochaines règles. Android uniquement.',
+    "Deux tailles : une tuile moyenne et un compte à rebours 1×1 jusqu'aux prochaines règles. Android uniquement.",
   widget_btn: 'Comment ajouter un widget',
   widget_alert_title: 'Ajouter un widget',
   widget_alert_body:
-    'Appuie longuement sur un espace vide de ton écran d’accueil, touche « Widgets », fais défiler jusqu’à « Règles » et glisse l’une des tailles sur l’écran :\n\n• Règles — tuile moyenne avec le nombre de jours\n• Règles (1×1) — petit compte à rebours jusqu’au prochain début des règles',
+    "Appuie longuement sur un espace vide de ton écran d'accueil, touche « Widgets », fais défiler jusqu'à « Règles » et glisse l'une des tailles sur l'écran :\n\n• Règles — tuile moyenne avec le nombre de jours\n• Règles (1×1) — petit compte à rebours jusqu'au prochain début des règles",
   widget_alert_android_only_title: 'Android uniquement',
   widget_alert_android_only_body:
-    'Les widgets d’écran d’accueil ne sont disponibles que sur Android.',
+    "Les widgets d'écran d'accueil ne sont disponibles que sur Android.",
 
   export_import_section: 'Export / Import',
   export_now_btn: 'Exporter (JSON)',
   import_btn: 'Importer depuis JSON',
   import_invalid_title: 'Fichier non valide',
-  import_invalid_body: 'Ce JSON ne ressemble pas à un export de l’app.',
+  import_invalid_body: "Ce JSON ne ressemble pas à un export de l'app.",
   import_confirm_title: 'Remplacer toutes les données ?',
   import_confirm_body:
     '{n} cycles trouvés. Cela remplacera les données enregistrées.',
   import_success_title: 'Importé',
   import_success_body: '{n} cycles chargés.',
-  export_failed_title: 'Échec de l’export',
-  import_failed_title: 'Échec de l’import',
+  export_failed_title: "Échec de l'export",
+  import_failed_title: "Échec de l'import",
   saved_title: 'Enregistré',
   saved_body: 'Exporté vers {path}',
 
   email_section: 'Export e-mail planifié',
   email_help:
-    'À la fréquence choisie, une notification te le rappelle. En la touchant, un brouillon s’ouvre dans ton app mail avec l’export en pièce jointe. Tu appuies sur envoyer — tes données ne quittent pas l’appareil avant.',
+    "À la fréquence choisie, une notification te le rappelle. En la touchant, un brouillon s'ouvre dans ton app mail avec l'export en pièce jointe. Tu appuies sur envoyer — tes données ne quittent pas l'appareil avant.",
   email_enabled: 'Activé',
   email_frequency: 'Fréquence',
   email_frequency_weekly: 'hebdomadaire',
@@ -95,10 +95,10 @@ const fr: Messages = {
   email_send_now_btn: 'Envoyer maintenant par e-mail',
   email_no_mail_app_title: 'Aucune app mail',
   email_no_mail_app_body:
-    'Configure d’abord une app mail sur cet appareil pour utiliser l’export planifié.',
-  email_failed_title: 'Échec de l’e-mail',
+    "Configure d'abord une app mail sur cet appareil pour utiliser l'export planifié.",
+  email_failed_title: "Échec de l'e-mail",
   permission_needed_title: 'Autorisation requise',
-  permission_needed_body: 'Active d’abord les notifications pour cette app.',
+  permission_needed_body: "Active d'abord les notifications pour cette app.",
 
   upcoming_section: 'Rappel avant les règles',
   upcoming_help:
@@ -108,7 +108,7 @@ const fr: Messages = {
   upcoming_notif_title: 'Tes règles arrivent bientôt',
   upcoming_notif_body_one: 'Début prévu dans environ {n} jour.',
   upcoming_notif_body_other: 'Début prévu dans environ {n} jours.',
-  email_notif_title: 'C’est l’heure d’envoyer tes données par e-mail',
+  email_notif_title: "C'est l'heure d'envoyer tes données par e-mail",
   email_notif_body: 'Touche pour ouvrir un brouillon avec le dernier export.',
 
   theme_section: 'Thème',
@@ -117,11 +117,16 @@ const fr: Messages = {
 
   language_section: 'Langue',
   language_help:
-    'Par défaut, la langue de l’appareil est utilisée. Choisis une langue ci-dessous pour la remplacer.',
+    "Par défaut, la langue de l'appareil est utilisée. Choisis une langue ci-dessous pour la remplacer.",
   language_auto: 'Automatique (système)',
 
   privacy_footer:
-    'Toutes les données restent sur cet appareil. Pas de backend, pas d’analyse, pas de suivi.',
+    "Toutes les données restent sur cet appareil. Pas de backend, pas d'analyse, pas de suivi.",
+
+  legal_section: 'Mentions légales',
+  privacy_policy_link: 'Politique de confidentialité',
+  impressum_title: 'Mentions légales',
+  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nContact : knoppninchen@gmail.com',
 
   pregnancy_register_btn: 'Je suis enceinte',
   pregnancy_end_btn: 'Terminer la grossesse',
@@ -139,7 +144,7 @@ const fr: Messages = {
   pregnancy_modal_confirm: 'Enregistrer',
   pregnancy_no_cycle_title: 'Aucune règle enregistrée',
   pregnancy_no_cycle_body:
-    'Enregistre d’abord un début de règles (premier jour de saignement) pour l’utiliser comme DDR.',
+    "Enregistre d'abord un début de règles (premier jour de saignement) pour l'utiliser comme DDR.",
   pregnancy_end_confirm_title: 'Terminer la grossesse ?',
   pregnancy_end_confirm_body:
     'Cela revient à la vue cycles. Tes cycles enregistrés sont conservés.',
@@ -152,20 +157,20 @@ const fr: Messages = {
   pregnancy_history_delete_confirm_title: 'Supprimer cet enregistrement ?',
   pregnancy_history_delete_confirm_body: 'Cette entrée sera supprimée définitivement.',
 
-  delete_event_title: "Supprimer une entrée",
-  delete_bleeding_start: "Supprimer le début des règles",
-  delete_bleeding_end: "Supprimer la fin des règles",
+  delete_event_title: 'Supprimer une entrée',
+  delete_bleeding_start: 'Supprimer le début des règles',
+  delete_bleeding_end: 'Supprimer la fin des règles',
   delete_ovulation: "Supprimer l'ovulation",
-  delete_confirm: "Supprimer",
+  delete_confirm: 'Supprimer',
 
-  welcome_title: "Bienvenue dans Règles",
+  welcome_title: 'Bienvenue dans Règles',
   welcome_body:
     "Règles est gratuit et sans pub parce que le suivi de cycle de base devrait faire partie des soins de santé de base.\n\nSi l'app te convient, une note sur l'app store l'aide à continuer — ça prend 30 secondes.",
   welcome_rate_btn: "Noter sur l'app store",
-  welcome_skip_btn: "Continuer",
+  welcome_skip_btn: 'Continuer',
 
-  tab_info: "Info",
-  info_title: "Information",
+  tab_info: 'Info',
+  info_title: 'Information',
   info_disclaimer:
     "Ce sont des informations générales, pas un avis médical. Pour ta situation, parles-en à un·e professionnel·le de santé.",
 
@@ -182,22 +187,22 @@ const fr: Messages = {
   info_cycle_phases_title: 'Les quatre phases',
   info_cycle_phase_menstruation_title: 'Menstruations (env. jours 1–5)',
   info_cycle_phase_menstruation_body:
-    'L’endomètre se détache — ce sont les règles.',
+    "L'endomètre se détache — ce sont les règles.",
   info_cycle_phase_follicular_title: 'Phase folliculaire (env. jours 1–13)',
   info_cycle_phase_follicular_body:
-    'L’œstrogène augmente, des follicules grandissent dans l’ovaire et l’endomètre se reconstruit.',
+    "L'œstrogène augmente, des follicules grandissent dans l'ovaire et l'endomètre se reconstruit.",
   info_cycle_phase_ovulation_title: 'Ovulation (autour du jour 14)',
   info_cycle_phase_ovulation_body:
-    'Un ovule mature est libéré. La fenêtre de fertilité couvre environ 5 jours avant l’ovulation plus le jour même.',
+    "Un ovule mature est libéré. La fenêtre de fertilité couvre environ 5 jours avant l'ovulation plus le jour même.",
   info_cycle_phase_luteal_title: 'Phase lutéale (env. jours 15–28)',
   info_cycle_phase_luteal_body:
-    'La progestérone augmente. En l’absence de grossesse, les hormones chutent et les règles suivantes commencent.',
+    "La progestérone augmente. En l'absence de grossesse, les hormones chutent et les règles suivantes commencent.",
   info_cycle_note:
-    'La durée du cycle dépend du stress, du sommeil, des maladies, des variations de poids, des hormones et de bien d’autres facteurs. Le suivi te montre ton propre rythme.',
+    "La durée du cycle dépend du stress, du sommeil, des maladies, des variations de poids, des hormones et de bien d'autres facteurs. Le suivi te montre ton propre rythme.",
 
-  info_colors_title: 'Couleurs des règles et ce qu’elles signifient',
+  info_colors_title: "Couleurs des règles et ce qu'elles signifient",
   info_colors_intro:
-    'La couleur reflète surtout l’âge du sang : plus il est récent, plus il est vif ; plus il est ancien, plus il est foncé. Petit guide rapide.',
+    "La couleur reflète surtout l'âge du sang : plus il est récent, plus il est vif ; plus il est ancien, plus il est foncé. Petit guide rapide.",
   info_color_bright_red: 'Rouge vif',
   info_color_bright_red_desc:
     'Flux frais et normal. Fréquent les jours les plus abondants.',
@@ -212,7 +217,7 @@ const fr: Messages = {
     'Sang léger mêlé à la glaire cervicale. Peut être un début de règles ou un spotting.',
   info_color_orange: 'Orange',
   info_color_orange_desc:
-    'Sang mêlé à la glaire. Souvent normal, mais avec une odeur inhabituelle, possible signe d’infection — consulte.',
+    "Sang mêlé à la glaire. Souvent normal, mais avec une odeur inhabituelle, possible signe d'infection — consulte.",
   info_color_grey: 'Gris',
   info_color_grey_desc:
     'Peut indiquer une infection ou, plus rarement, une fausse couche. Consulte un professionnel.',
@@ -222,13 +227,13 @@ const fr: Messages = {
 
   info_prevention_title: 'Contraception',
   info_prevention_intro:
-    'Aucune méthode n’est efficace à 100 %, sauf l’abstinence de rapports vaginaux. Les pourcentages sont des taux d’échec en usage typique sur un an — combien de grossesses surviennent en utilisation réelle.',
+    "Aucune méthode n'est efficace à 100 %, sauf l'abstinence de rapports vaginaux. Les pourcentages sont des taux d'échec en usage typique sur un an — combien de grossesses surviennent en utilisation réelle.",
   info_prevention_pill_title: 'Pilule, patch ou anneau (~7 %)',
   info_prevention_pill_body:
     'Contraception hormonale quotidienne, hebdomadaire ou mensuelle.',
   info_prevention_iud_title: 'DIU, hormonal ou cuivre (<1 %)',
   info_prevention_iud_body:
-    'Longue durée, réversible. Posé par un·e professionnel·le, tient 3 à 10 ans.',
+    "Longue durée, réversible. Posé par un·e professionnel·le, tient 3 à 10 ans.",
   info_prevention_implant_title: 'Implant (<1 %)',
   info_prevention_implant_body:
     'Petit bâtonnet placé sous la peau du bras. Dure environ 3 ans.',
@@ -236,21 +241,21 @@ const fr: Messages = {
   info_prevention_injection_body: 'Injection hormonale toutes les 12 semaines.',
   info_prevention_condom_title: 'Préservatifs (~13 %)',
   info_prevention_condom_body:
-    'Externe ou interne. Réduisent aussi le risque d’IST.',
+    "Externe ou interne. Réduisent aussi le risque d'IST.",
   info_prevention_fertility_title: 'Méthodes naturelles (~12–24 %)',
   info_prevention_fertility_body:
-    'Suivi de l’ovulation, de la température et de la glaire cervicale. Demande de la rigueur et est sensible aux variations.',
-  info_prevention_ec_title: 'Contraception d’urgence',
+    "Suivi de l'ovulation, de la température et de la glaire cervicale. Demande de la rigueur et est sensible aux variations.",
+  info_prevention_ec_title: "Contraception d'urgence",
   info_prevention_ec_body:
     'Pilule ou DIU au cuivre dans les 72 à 120 heures après un rapport non protégé.',
   info_prevention_note:
-    'Les applis de suivi seules ne sont pas une contraception fiable. Parle avec un·e professionnel·le pour choisir la méthode qui te convient.',
+    "Les applis de suivi seules ne sont pas une contraception fiable. Parle avec un·e professionnel·le pour choisir la méthode qui te convient.",
 
   info_pregnancy_title: 'Comment fonctionne la grossesse',
   info_pregnancy_intro:
-    'La grossesse commence quand un spermatozoïde féconde un ovule, généralement dans une trompe. L’œuf fécondé s’implante dans l’utérus environ 6 à 10 jours plus tard.',
+    "La grossesse commence quand un spermatozoïde féconde un ovule, généralement dans une trompe. L'œuf fécondé s'implante dans l'utérus environ 6 à 10 jours plus tard.",
   info_pregnancy_lmp:
-    'La grossesse est officiellement comptée à partir du premier jour des dernières règles (DDR), pas du jour de la conception. La DDR est une date connue ; la conception a lieu environ 2 semaines plus tard.',
+    "La grossesse est officiellement comptée à partir du premier jour des dernières règles (DDR), pas du jour de la conception. La DDR est une date connue ; la conception a lieu environ 2 semaines plus tard.",
   info_pregnancy_length:
     'Durée totale : environ 40 semaines depuis la DDR (environ 38 depuis la conception). De 37 à 42 semaines est considéré à terme.',
   info_pregnancy_trimesters_title: 'Les trois trimestres',
@@ -264,7 +269,7 @@ const fr: Messages = {
   info_pregnancy_trimester_3_body:
     'Le bébé prend du poids et se prépare à la naissance.',
   info_pregnancy_signs:
-    'Les premiers signes varient beaucoup : absence de règles, seins sensibles, nausées, fatigue, envies fréquentes d’uriner. Confirme par un test urinaire ou sanguin, puis prends un rendez-vous prénatal.',
+    "Les premiers signes varient beaucoup : absence de règles, seins sensibles, nausées, fatigue, envies fréquentes d'uriner. Confirme par un test urinaire ou sanguin, puis prends un rendez-vous prénatal.",
 };
 
 export default fr;

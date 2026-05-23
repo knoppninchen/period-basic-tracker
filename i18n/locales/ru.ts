@@ -123,6 +123,11 @@ const ru: Messages = {
   privacy_footer:
     'Все данные хранятся только на этом устройстве. Нет сервера, нет аналитики, нет слежки.',
 
+  legal_section: 'Правовая информация',
+  privacy_policy_link: 'Политика конфиденциальности',
+  impressum_title: 'Выходные данные',
+  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nКонтакт: knoppninchen@gmail.com',
+
   pregnancy_register_btn: 'Я беременна',
   pregnancy_end_btn: 'Завершить беременность',
   pregnancy_card_big: '{n}',

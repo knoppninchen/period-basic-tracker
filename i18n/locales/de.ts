@@ -123,6 +123,11 @@ const de: Messages = {
   privacy_footer:
     'Alle Daten bleiben lokal auf diesem Gerät. Kein Backend, keine Analyse, kein Tracking.',
 
+  legal_section: 'Rechtliches',
+  privacy_policy_link: 'Datenschutzerklärung',
+  impressum_title: 'Impressum',
+  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nKontakt: knoppninchen@gmail.com',
+
   pregnancy_register_btn: 'Ich bin schwanger',
   pregnancy_end_btn: 'Schwangerschaft beenden',
   pregnancy_card_big: '{n}',

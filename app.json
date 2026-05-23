@@ -8,7 +8,7 @@
     "scheme": "period",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "platforms": ["android"],
+    "platforms": ["android", "web"],
     "privacy": "https://raw.githubusercontent.com/knoppninchen/app-policies/main/free-period-app-privacy.md",
     "splash": {
       "image": "./assets/splash-icon.png",
