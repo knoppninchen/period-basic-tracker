@@ -26,7 +26,12 @@ const es: Messages = {
   modal_title_start: 'Inicio del sangrado',
   modal_title_end: 'Fin del sangrado',
   modal_title_ovulation: 'Ovulación',
-  modal_subtitle: 'Hoy por defecto. Toca un día anterior para retroceder.',
+  log_from_day_title: 'Registrar para este día',
+  modal_quick_today: 'Hoy',
+  modal_quick_yesterday: 'Ayer',
+  modal_quick_days_ago: 'Hace {n} días',
+  modal_pick_older: 'Elegir fecha anterior…',
+  modal_hide_calendar: 'Ocultar calendario',
   modal_picked: 'Elegido: {date}',
   modal_cancel: 'Cancelar',
   modal_save: 'Guardar',
@@ -125,9 +130,6 @@ const es: Messages = {
 
   legal_section: 'Legal',
   privacy_policy_link: 'Política de privacidad',
-  impressum_title: 'Aviso legal',
-  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nContacto: knoppninchen@gmail.com',
-
   pregnancy_register_btn: 'Estoy embarazada',
   pregnancy_end_btn: 'Finalizar embarazo',
   pregnancy_card_big: '{n}',

@@ -22,6 +22,9 @@ export default function InsightsScreen() {
   const { settings } = state;
   const cl = cycleLengths(state.cycles);
   const bl = bleedingLengths(state.cycles);
+  const showCycleDefault = cl.length < 2;
+  const showBleedDefault = bl.length < 1;
+  const showDefaultsSection = showCycleDefault || showBleedDefault;
   const meanCl = cl.length ? cl.reduce((a, b) => a + b, 0) / cl.length : null;
   const meanBl = bl.length ? bl.reduce((a, b) => a + b, 0) / bl.length : null;
 
@@ -47,25 +50,33 @@ export default function InsightsScreen() {
     >
       <Text style={[styles.h1, { color: palette.text }]}>{t('insights_title')}</Text>
 
+      {showDefaultsSection && (
+        <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
+          <Text style={[styles.h2, { color: palette.text }]}>{t('defaults_section')}</Text>
+          <Text style={[styles.help, { color: palette.textMuted }]}>{t('defaults_help')}</Text>
+          {showCycleDefault && (
+            <NumberStepper
+              palette={palette}
+              label={t('typical_cycle_length')}
+              value={settings.defaultCycleLength}
+              min={15}
+              max={60}
+              onChange={(v) => updateSetting('defaultCycleLength', v)}
+            />
+          )}
+          {showBleedDefault && (
+            <NumberStepper
+              palette={palette}
+              label={t('typical_bleeding_length')}
+              value={settings.defaultBleedingLength}
+              min={1}
+              max={14}
+              onChange={(v) => updateSetting('defaultBleedingLength', v)}
+            />
+          )}
+        </View>
+      )}
       <View style={[styles.section, { borderColor: palette.border, backgroundColor: palette.surface }]}>
-        <Text style={[styles.h2, { color: palette.text }]}>{t('defaults_section')}</Text>
-        <Text style={[styles.help, { color: palette.textMuted }]}>{t('defaults_help')}</Text>
-        <NumberStepper
-          palette={palette}
-          label={t('typical_cycle_length')}
-          value={settings.defaultCycleLength}
-          min={15}
-          max={60}
-          onChange={(v) => updateSetting('defaultCycleLength', v)}
-        />
-        <NumberStepper
-          palette={palette}
-          label={t('typical_bleeding_length')}
-          value={settings.defaultBleedingLength}
-          min={1}
-          max={14}
-          onChange={(v) => updateSetting('defaultBleedingLength', v)}
-        />
         <NumberStepper
           palette={palette}
           label={t('rolling_average_window')}

@@ -49,7 +49,8 @@ export function meanCycleLength(cycles: Cycle[], N: number): number | null {
   const lens = cycleLengths(cycles);
   if (lens.length < 1) return null;
   const slice = lens.slice(-N);
-  return slice.reduce((a, b) => a + b, 0) / slice.length;
+  const totalWeight = slice.reduce((s, _, i) => s + (i + 1), 0);
+  return slice.reduce((s, v, i) => s + v * (i + 1), 0) / totalWeight;
 }
 
 export function bleedingLengths(cycles: Cycle[]): number[] {
@@ -62,7 +63,8 @@ export function meanBleedingLength(cycles: Cycle[], N: number): number | null {
   const lens = bleedingLengths(cycles);
   if (lens.length < 1) return null;
   const slice = lens.slice(-N);
-  return slice.reduce((a, b) => a + b, 0) / slice.length;
+  const totalWeight = slice.reduce((s, _, i) => s + (i + 1), 0);
+  return slice.reduce((s, v, i) => s + v * (i + 1), 0) / totalWeight;
 }
 
 export function predictedNextStart(cycles: Cycle[], N: number): string | null {
@@ -72,6 +74,18 @@ export function predictedNextStart(cycles: Cycle[], N: number): string | null {
   const mean = meanCycleLength(cycles, N);
   if (mean === null) return null;
   return addDays(last, Math.round(mean));
+}
+
+export function predictedNextStartRange(
+  cycles: Cycle[],
+  N: number,
+): { center: string; low: string; high: string } | null {
+  const center = predictedNextStart(cycles, N);
+  if (!center) return null;
+  const sd = stdDev(cycleLengths(cycles).slice(-N));
+  if (sd < 0.5) return null;
+  const margin = Math.ceil(sd);
+  return { center, low: addDays(center, -margin), high: addDays(center, margin) };
 }
 
 export function predictedOvulation(cycles: Cycle[], N: number): string | null {

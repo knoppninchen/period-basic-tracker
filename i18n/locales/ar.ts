@@ -26,7 +26,12 @@ const ar: Messages = {
   modal_title_start: 'بداية النزيف',
   modal_title_end: 'نهاية النزيف',
   modal_title_ovulation: 'الإباضة',
-  modal_subtitle: 'اليوم افتراضياً. اضغطي على يوم سابق لتعديل التاريخ.',
+  log_from_day_title: 'تسجيل لهذا اليوم',
+  modal_quick_today: 'اليوم',
+  modal_quick_yesterday: 'أمس',
+  modal_quick_days_ago: 'منذ {n} أيام',
+  modal_pick_older: 'اختيار تاريخ أقدم…',
+  modal_hide_calendar: 'إخفاء التقويم',
   modal_picked: 'المختار: {date}',
   modal_cancel: 'إلغاء',
   modal_save: 'حفظ',
@@ -125,9 +130,6 @@ const ar: Messages = {
 
   legal_section: 'قانوني',
   privacy_policy_link: 'سياسة الخصوصية',
-  impressum_title: 'بيانات المطوّر',
-  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nالتواصل: knoppninchen@gmail.com',
-
   pregnancy_register_btn: 'أنا حامل',
   pregnancy_end_btn: 'إنهاء الحمل',
   pregnancy_card_big: '{n}',

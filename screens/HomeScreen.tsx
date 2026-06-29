@@ -3,6 +3,7 @@ import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from '
 import { Calendar } from 'react-native-calendars';
 import DeleteEventModal from '../components/DeleteEventModal';
 import EventButtons, { EventType } from '../components/EventButtons';
+import LogFromDayModal from '../components/LogFromDayModal';
 import LogEventModal from '../components/LogEventModal';
 import NextPeriodCard from '../components/NextPeriodCard';
 import PregnancyCard from '../components/PregnancyCard';
@@ -13,6 +14,7 @@ import { buildMarkings } from '../components/calendarMarkings';
 import {
   Cycle,
   DayEventInfo,
+  addDays,
   deleteBleedingEnd,
   deleteBleedingStart,
   deleteOvulation,
@@ -20,6 +22,7 @@ import {
   findCycleForOvulation,
   getDayEvents,
   lastBleedingStart,
+  meanBleedingLength,
   meanCycleLength,
   newId,
   pregnancyWeekAndDay,
@@ -36,6 +39,9 @@ export default function HomeScreen() {
   const [modalType, setModalType] = useState<EventType | null>(null);
   const [pregnancyModalOpen, setPregnancyModalOpen] = useState(false);
   const [deleteInfo, setDeleteInfo] = useState<{ date: string; info: DayEventInfo } | null>(null);
+  const [logFromDay, setLogFromDay] = useState<string | null>(null);
+  const [calendarResetKey, setCalendarResetKey] = useState(0);
+  const [displayedMonth, setDisplayedMonth] = useState(todayStr().slice(0, 7));
 
   const today = todayStr();
   const pregnant = state.pregnancy !== null;
@@ -79,7 +85,10 @@ export default function HomeScreen() {
   async function handleConfirm(date: string) {
     let cycles: Cycle[] = state.cycles.slice();
     if (modalType === 'start') {
-      cycles.push({ id: newId(), bleedingStart: date, bleedingEnd: null, ovulationDate: null });
+      const meanBl = meanBleedingLength(state.cycles, state.settings.averageWindow)
+        ?? state.settings.defaultBleedingLength;
+      const predictedEnd = addDays(date, Math.round(meanBl) - 1);
+      cycles.push({ id: newId(), bleedingStart: date, bleedingEnd: predictedEnd, ovulationDate: null });
     } else if (modalType === 'end') {
       const sorted = sortedCycles(cycles);
       for (let i = sorted.length - 1; i >= 0; i--) {
@@ -106,7 +115,38 @@ export default function HomeScreen() {
     const info = getDayEvents(state.cycles, day.dateString);
     if (info.hasBleedingStart || info.hasBleedingEnd || info.hasOvulation) {
       setDeleteInfo({ date: day.dateString, info });
+    } else if (day.dateString <= today) {
+      setLogFromDay(day.dateString);
     }
+  }
+
+  async function handleLogFromDay(type: EventType, date: string) {
+    setLogFromDay(null);
+    let cycles = state.cycles.slice();
+    if (type === 'start') {
+      const meanBl = meanBleedingLength(state.cycles, state.settings.averageWindow)
+        ?? state.settings.defaultBleedingLength;
+      const predictedEnd = addDays(date, Math.round(meanBl) - 1);
+      cycles.push({ id: newId(), bleedingStart: date, bleedingEnd: predictedEnd, ovulationDate: null });
+    } else if (type === 'end') {
+      const sorted = sortedCycles(cycles);
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        if (!sorted[i].bleedingEnd && sorted[i].bleedingStart <= date) {
+          const id = sorted[i].id;
+          cycles = cycles.map((c) => (c.id === id ? { ...c, bleedingEnd: date } : c));
+          break;
+        }
+      }
+    } else if (type === 'ovulation') {
+      const target = findCycleForOvulation(cycles, date);
+      if (target) {
+        cycles = cycles.map((c) => (c.id === target.id ? { ...c, ovulationDate: date } : c));
+      }
+    }
+    const nextState = { ...state, cycles };
+    await setState(nextState);
+    rescheduleUpcomingReminder(nextState).catch(() => {});
+    refreshAllWidgets().catch(() => {});
   }
 
   async function handleDelete(kind: 'bleedingStart' | 'bleedingEnd' | 'ovulation') {
@@ -184,10 +224,13 @@ export default function HomeScreen() {
         )}
         <View style={[styles.calendarWrap, { borderColor: palette.border, backgroundColor: palette.surface }]}>
           <Calendar
-            key={locale}
+            key={`${locale}-${calendarResetKey}`}
+            firstDay={1}
+            enableSwipeMonths
             markingType="custom"
             markedDates={markings}
             onDayPress={handleDayPress}
+            onMonthChange={(m) => setDisplayedMonth(m.dateString.slice(0, 7))}
             theme={{
               calendarBackground: palette.surface,
               dayTextColor: palette.text,
@@ -198,6 +241,14 @@ export default function HomeScreen() {
             }}
           />
         </View>
+        {displayedMonth !== today.slice(0, 7) && (
+          <Pressable
+            onPress={() => { setCalendarResetKey(k => k + 1); setDisplayedMonth(today.slice(0, 7)); }}
+            style={({ pressed }) => [styles.todayBtn, { borderColor: palette.primary, opacity: pressed ? 0.7 : 1 }]}
+          >
+            <Text style={[styles.todayBtnText, { color: palette.primary }]}>← Today</Text>
+          </Pressable>
+        )}
 
         {/* Calendar legend */}
         <View style={[styles.legend, { backgroundColor: palette.surface, borderColor: palette.border }]}>
@@ -257,6 +308,17 @@ export default function HomeScreen() {
           onCancel={() => setDeleteInfo(null)}
         />
       )}
+      {logFromDay && (
+        <LogFromDayModal
+          visible={true}
+          date={logFromDay}
+          palette={palette}
+          t={t}
+          pregnant={pregnant}
+          onSelect={handleLogFromDay}
+          onCancel={() => setLogFromDay(null)}
+        />
+      )}
       {/* Commented out for screenshots - showing rating popup during review */}
       {/* <WelcomeModal
         visible={showWelcome}
@@ -299,6 +361,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     flex: 1,
+  },
+  todayBtn: {
+    alignSelf: 'center',
+    marginTop: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    borderWidth: 1,
+    borderRadius: 20,
+  },
+  todayBtnText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
   pregnancyBtn: {
     marginTop: 14,

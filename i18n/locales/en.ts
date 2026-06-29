@@ -24,8 +24,13 @@ const en = {
   modal_title_start: 'Start of bleeding',
   modal_title_end: 'End of bleeding',
   modal_title_ovulation: 'Ovulation',
-  modal_subtitle: 'Defaults to today. Tap a previous day to backdate.',
-  modal_picked: 'Picked: {date}',
+  log_from_day_title: 'Log for this day',
+  modal_quick_today: 'Today',
+  modal_quick_yesterday: 'Yesterday',
+  modal_quick_days_ago: '{n} days ago',
+  modal_pick_older: 'Pick an older date…',
+  modal_hide_calendar: 'Hide calendar',
+  modal_picked: 'Selected: {date}',
   modal_cancel: 'Cancel',
   modal_save: 'Save',
 
@@ -122,9 +127,6 @@ const en = {
 
   legal_section: 'Legal',
   privacy_policy_link: 'Privacy Policy',
-  impressum_title: 'Impressum',
-  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nContact: knoppninchen@gmail.com',
-
   pregnancy_register_btn: 'I’m pregnant',
   pregnancy_end_btn: 'End pregnancy',
   pregnancy_card_big: '{n}',

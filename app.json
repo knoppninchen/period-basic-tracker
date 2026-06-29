@@ -2,7 +2,7 @@
   "expo": {
     "name": "period: free basic tracker",
     "slug": "period-tracker",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "period",
@@ -17,7 +17,7 @@
     },
     "android": {
       "package": "com.knoppninchen.period",
-      "versionCode": 1,
+      "versionCode": 4,
       "minSdkVersion": 26,
       "targetSdkVersion": 34,
       "permissions": [

@@ -26,7 +26,12 @@ const de: Messages = {
   modal_title_start: 'Beginn der Blutung',
   modal_title_end: 'Ende der Blutung',
   modal_title_ovulation: 'Eisprung',
-  modal_subtitle: 'Voreingestellt auf heute. Tippe einen früheren Tag an.',
+  log_from_day_title: 'Für diesen Tag eintragen',
+  modal_quick_today: 'Heute',
+  modal_quick_yesterday: 'Gestern',
+  modal_quick_days_ago: 'Vor {n} Tagen',
+  modal_pick_older: 'Älteren Tag wählen…',
+  modal_hide_calendar: 'Kalender ausblenden',
   modal_picked: 'Gewählt: {date}',
   modal_cancel: 'Abbrechen',
   modal_save: 'Speichern',
@@ -125,9 +130,6 @@ const de: Messages = {
 
   legal_section: 'Rechtliches',
   privacy_policy_link: 'Datenschutzerklärung',
-  impressum_title: 'Impressum',
-  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nKontakt: knoppninchen@gmail.com',
-
   pregnancy_register_btn: 'Ich bin schwanger',
   pregnancy_end_btn: 'Schwangerschaft beenden',
   pregnancy_card_big: '{n}',

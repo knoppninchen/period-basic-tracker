@@ -26,7 +26,12 @@ const ru: Messages = {
   modal_title_start: 'Начало кровотечения',
   modal_title_end: 'Конец кровотечения',
   modal_title_ovulation: 'Овуляция',
-  modal_subtitle: 'По умолчанию — сегодня. Коснись прошедшего дня, чтобы изменить.',
+  log_from_day_title: 'Записать для этого дня',
+  modal_quick_today: 'Сегодня',
+  modal_quick_yesterday: 'Вчера',
+  modal_quick_days_ago: '{n} дня назад',
+  modal_pick_older: 'Выбрать более раннюю дату…',
+  modal_hide_calendar: 'Скрыть календарь',
   modal_picked: 'Выбрано: {date}',
   modal_cancel: 'Отмена',
   modal_save: 'Сохранить',
@@ -125,9 +130,6 @@ const ru: Messages = {
 
   legal_section: 'Правовая информация',
   privacy_policy_link: 'Политика конфиденциальности',
-  impressum_title: 'Выходные данные',
-  impressum_body: 'Kseniia Gritzki\nGröninger Weg 10/4\n74321 Bietigheim-Bissingen\nDeutschland\n\nКонтакт: knoppninchen@gmail.com',
-
   pregnancy_register_btn: 'Я беременна',
   pregnancy_end_btn: 'Завершить беременность',
   pregnancy_card_big: '{n}',

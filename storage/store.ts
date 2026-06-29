@@ -50,7 +50,6 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // Generate sample cycles for demo/screenshots
 function generateSampleCycles(): Cycle[] {
-  // Return empty array for fresh app on first launch
   return [];
 }
 
